@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html { background: #0B0A12; }
+body {
+  font-family: var(--font-fredoka), var(--font-nunito), sans-serif;
+  color: #E5E3EE;
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(168,85,247,.22), transparent 60%),
+    radial-gradient(700px 500px at -10% 30%, rgba(139,92,246,.14), transparent 60%),
+    #0B0A12;
+  min-height: 100vh;
+}
+:focus-visible { outline: 3px solid #A855F7; outline-offset: 2px; border-radius: 12px; }
+
+@layer components {
+  .card { @apply rounded-blob border border-violet/25 bg-plum/80 p-5 shadow-[0_8px_30px_rgba(0,0,0,.35)]; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 font-semibold transition; }
+  .btn-primary { @apply btn bg-gradient-to-r from-violet to-violet-neon text-white shadow-glow hover:brightness-110; }
+  .btn-ghost { @apply btn border border-violet/40 text-mist hover:bg-violet/15; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
