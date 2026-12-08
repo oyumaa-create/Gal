@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Томьёоны дэвтэр · Математик 10</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+:root{--bg:#f2f6fb;--grid:#d5e1f0;--ink:#13203b;--mute:#5a6a86;--acc:#2a56e8;--hl:#ffe066;--card:#ffffffcc;--line:#b9c9e0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1830;--grid:#1a2a48;--ink:#e8eefb;--mute:#9bacca;--acc:#7da2ff;--hl:#b89a00;--card:#13213dcc;--line:#2c3f66}}
+:root[data-theme="dark"]{--bg:#0e1830;--grid:#1a2a48;--ink:#e8eefb;--mute:#9bacca;--acc:#7da2ff;--hl:#b89a00;--card:#13213dcc;--line:#2c3f66}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Onest,system-ui,"Segoe UI",Arial,sans-serif;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{padding:56px 0 28px;position:relative}
+h1{font-size:clamp(2.4rem,8vw,4.6rem);line-height:1;margin:0 0 14px;font-weight:800;letter-spacing:-.03em}
+h1 span{background:linear-gradient(transparent 58%,var(--hl) 58%);padding:0 .08em}
+header p{max-width:52ch;color:var(--mute);margin:0 0 22px;font-size:1.05rem}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+input[type=search]{flex:1 1 240px;font:inherit;padding:12px 16px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink)}
+button{font:inherit;cursor:pointer;color:var(--ink)}
+#theme{border:2px solid var(--ink);background:var(--bg);border-radius:10px;padding:0 16px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--ink);padding-top:env(safe-area-inset-top,0px)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+nav button{white-space:nowrap;border:2px solid transparent;background:none;padding:6px 14px;border-radius:999px;font-weight:500}
+nav button:hover{border-color:var(--line)}
+nav button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+main{padding:28px 0 64px}
+section{margin-bottom:40px}
+h2{font-size:1.6rem;margin:0 0 4px;font-weight:800;letter-spacing:-.02em}
+.sub{color:var(--mute);margin:0 0 14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8px 24px;align-items:center;padding:16px 18px;background:var(--card);border-left:5px solid var(--acc);border-bottom:1px dashed var(--line);backdrop-filter:blur(2px)}
+.row:first-of-type{border-top:1px dashed var(--line)}
+.row b{font-weight:700}
+.row small{display:block;color:var(--mute);font-weight:400}
+.f{font:400 1.3rem/1.9 "STIX Two Text",Georgia,"Times New Roman",serif;overflow-x:auto;padding:2px 0}
+.f i{font-style:italic}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .2em}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .25em}
+.rt{border-top:1px solid currentColor;padding:0 .12em}
+table{border-collapse:collapse;font:400 1.1rem "STIX Two Text",Georgia,serif;margin-top:6px}
+td,th{border:1px solid var(--line);padding:4px 12px;text-align:center}
+th{background:var(--hl);color:#13203b;font-family:Onest,sans-serif;font-size:.9rem}
+.empty{padding:40px 0;text-align:center;color:var(--mute)}
+footer{border-top:2px solid var(--ink);padding:20px 0 32px;color:var(--mute);font-size:.9rem;background:var(--bg)}
+@media (max-width:680px){.row{grid-template-columns:1fr}header{padding-top:36px}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.row{grid-template-columns:auto minmax(0,1fr) minmax(0,1.5fr)}
+.star{border:0;background:none;font-size:1.6rem;line-height:1;color:var(--line);padding:0 4px}
+.star[aria-pressed=true]{color:#f5b800}
+#prt{border:2px solid var(--ink);background:var(--bg);border-radius:10px;padding:0 16px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.stats a{color:var(--ink);text-decoration:none;border:2px solid var(--ink);border-radius:999px;padding:4px 16px;font-weight:500;font-size:.92rem;background:var(--bg)}
+.stats a:hover{background:var(--hl);color:#13203b}
+.gr{position:absolute;right:24px;top:40px;width:230px;color:var(--ink)}
+.ex{margin-top:12px;border:2px dashed var(--line);padding:10px 16px;background:var(--card)}
+.ex summary{cursor:pointer;font-weight:700}
+.ex p{margin:8px 0 2px;font:400 1.15rem/1.7 "STIX Two Text",Georgia,serif}
+.extra section{margin-top:12px}
+.solver{display:flex;gap:14px;flex-wrap:wrap;align-items:end;padding:18px;background:var(--card);border:2px solid var(--ink)}
+.solver label{display:grid;gap:4px;font:italic 1.2rem "STIX Two Text",Georgia,serif}
+.solver input{width:96px;font:400 1rem Onest,sans-serif;padding:8px 10px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}
+.solver button,.opt{border:2px solid var(--ink);background:var(--bg);border-radius:10px;padding:9px 18px;font-weight:700}
+.solver button:hover,.opt:hover{background:var(--hl);color:#13203b}
+.res{padding:12px 18px;border:2px dashed var(--line);margin-top:12px;font:400 1.15rem/1.6 "STIX Two Text",Georgia,serif;background:var(--card)}
+.res p{margin:6px 0}
+.qq{padding:14px 18px;background:var(--card);border-left:5px solid var(--hl);margin-bottom:10px}
+.qq p{margin:0 0 8px}
+.opt{display:inline-block;margin:0 8px 8px 0;font-weight:500}
+.opt.ok{background:#c7f0d0;color:#0b3d1a;border-color:#2e9e4f}
+.opt.no{background:#ffd5d5;color:#5a0b0b;border-color:#d44}
+.why{color:var(--mute)}
+.score{font-weight:700;font-size:1.1rem}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.mem{padding:14px 16px;border:2px solid var(--ink);background:var(--card)}
+.mem small{display:block;color:var(--mute)}
+@media (max-width:680px){.row{grid-template-columns:auto 1fr}.row .f{grid-column:1/-1}.gr{display:none}}
+@media print{nav,.tools,.stats,.extra,.star,.gr,footer{display:none!important}body{background:#fff;color:#000}}
+[hidden]{display:none!important}
+#gr button{min-width:44px;padding:6px 0;text-align:center;border-radius:8px;border-color:var(--line)}
+#gr button[aria-pressed=true],#sj button[aria-pressed=true]{border-color:var(--ink)}
+#gr{padding-bottom:0}
+h3{margin:20px 0 6px;font-size:1.05rem;color:var(--mute);font-weight:700}
+.bd{display:inline-block;font-size:.78rem;background:var(--hl);color:#13203b;border-radius:6px;padding:0 8px;margin-top:2px}
+.ai{padding:18px;border:2px solid var(--ink);background:var(--card);display:grid;gap:12px}
+.ai textarea{width:100%;min-height:90px;font:inherit;padding:12px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
+.ai .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ai img{max-height:160px;max-width:100%;border:2px solid var(--line);border-radius:8px}
+#aout{white-space:pre-wrap;font:400 1.05rem/1.7 Onest,sans-serif;padding:14px;border:2px dashed var(--line);min-height:56px}
+label.opt{cursor:pointer}
+.ai input[type=text],.ai select{font:inherit;padding:9px 12px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink)}
+#lbl{margin:0;padding-left:1.6em}#lbl li{padding:5px 8px;border-bottom:1px dashed var(--line)}#lbl li.me{font-weight:800;background:var(--hl);color:#13203b}
+.fbi{border-left:4px solid var(--acc);padding:6px 12px;margin:8px 0;background:var(--bg)}
+.big{font-size:1.5rem}
+:root:not([data-theme="dark"]){color-scheme:light;--bg:#f4fbf6;--grid:#dceee2;--ink:#243b30;--mute:#587064;--acc:#58cc7d;--hl:#ffe58a;--card:#fff;--line:#d5e8db}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#14271d;--grid:#21392a;--ink:#edf7ef;--mute:#b1c9b8;--acc:#72dc91;--hl:#8e7627;--card:#1c3425;--line:#35523e}
+body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+header{padding-top:44px}
+nav{background:var(--bg);border-bottom:2px solid var(--line);box-shadow:0 4px 0 rgba(36,59,48,.04);backdrop-filter:blur(10px)}
+nav button[aria-pressed=true]{background:var(--acc);border-color:#3caf65;color:#fff;font-weight:800}
+input[type=search],#theme,#prt,.solver input,.solver button,.opt,.ai textarea,.ai input[type=text],.ai select{border-color:var(--line);border-radius:14px}
+input[type=search],.solver input,.ai textarea,.ai input[type=text],.ai select{background:var(--card)}
+#theme,#prt,.solver button,.opt{background:var(--card);font-weight:700}
+#theme:hover,#prt:hover,.solver button:hover,.opt:hover{background:#e3f8ea;color:#247a41;border-color:var(--acc)}
+.row{margin:10px 0;border:2px solid var(--line);border-left:6px solid var(--acc);border-radius:16px;background:var(--card);box-shadow:0 3px 0 rgba(36,59,48,.05)}
+.row:first-of-type{border-top:2px solid var(--line)}
+.ai,.solver,.mem,.ex{border-color:var(--line);border-radius:20px;box-shadow:0 3px 0 rgba(36,59,48,.05)}
+.ai{border-width:2px}
+.res,.qq,#aout{border-radius:14px}
+.stats a{border-color:var(--line);border-width:2px;background:var(--card);font-weight:700}
+.stats a:hover{background:var(--hl);color:#243b30}
+.bd{background:var(--hl);color:#574512;border-radius:999px;font-weight:700}
+.star[aria-pressed=true]{color:#e2a900}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Томьёоны <span>дэвтэр</span></h1>
+<p>1–12-р ангийн математик болон хэмжих нэгжийн томьёонууд нэг дор. Ангиа, хичээлээ сонгох эсвэл хайлт хийгээрэй.</p>
+<div class="tools">
+<input type="search" id="q" placeholder="Томьёо хайх. Жишээ нь: кг, Пифагор, Ом" aria-label="Томьёо хайх">
+<button id="theme" aria-label="Харагдах байдлыг солих">Харанхуй / Гэрэл</button><button id="prt">Хэвлэх</button>
+</div><div class="stats"><a href="#me">Өрсөлдөөн</a><a href="#ai">AI туслах</a><a href="#solver">Квадрат тэгшитгэл бодогч</a><a href="#quiz">Өөрийгөө шалгах</a><a href="#team">Манай баг</a></div></div><svg class="gr" viewBox="0 0 200 160" aria-hidden="true"><path d="M0 80H200M100 0V160" stroke="currentColor" stroke-width="1.5" opacity=".45"/><path d="M40 6Q100 234 160 6" fill="none" stroke="var(--acc)" stroke-width="4" stroke-linecap="round"/></svg></header>
+<nav aria-label="Анги ба хичээл"><div class="wrap" id="gr"></div><div class="wrap" id="sj"></div></nav>
+<main><div class="wrap" id="out" aria-live="polite"></div><div class="wrap extra">
+<section id="me"><h2>Профайл ба өрсөлдөөн</h2><p class="sub">Шалгалт бодож оноо цуглуулаарай. Хүсвэл эрэмбийн хүснэгтэд оролцоорой, оролцохгүй байж болно.</p>
+<div class="ai"><div class="bar"><b class="big">Оноо: <span id="pts">0</span></b><span class="bd">Түвшин <span id="lvl">1</span></span></div>
+<p id="acc" class="why"></p>
+<div class="bar"><input id="nick" type="text" maxlength="20" placeholder="Нэр эсвэл хоч" aria-label="Нэр эсвэл хоч"><label><input type="checkbox" id="pub"> Эрэмбийн хүснэгтэд оролцох</label><button id="nsave" class="opt">Хадгалах</button></div>
+<div id="lb" hidden><h3>Эрэмбийн хүснэгт · шилдэг 10</h3><ol id="lbl"></ol></div></div></section>
+<section id="ai"><h2>AI туслах</h2><p class="sub">Бодлогоо бичих эсвэл зургийг нь оруулаад асуугаарай. Дээрээс анги, хичээлээ сонгосон бол түүнд тааруулж хариулна.</p>
+<div class="ai"><div class="bar"><button class="opt" data-p="Энэ бодлогыг алхам алхмаар бодож өг.">Алхам алхмаар бод</button><button class="opt" data-p="Зөвхөн зөвлөмж өг, хариуг нь бүү хэл.">Зөвхөн зөвлөмж</button><button class="opt" data-p="Ашиглах томьёог нэрлээд тайлбарла.">Томьёо тайлбарла</button></div>
+<textarea id="aq" placeholder="Асуултаа энд бичнэ үү"></textarea>
+<div class="bar"><label class="opt">Зураг оруулах<input id="af" type="file" accept="image/*" hidden></label><button id="ago" class="opt">Асуух</button><button id="aclr" class="opt" hidden>Зургийг арилгах</button></div>
+<img id="apv" alt="Оруулсан зураг" hidden><div id="aout" aria-live="polite">Хариулт энд гарна.</div></div></section>
+<section id="solver"><h2>Квадрат тэгшитгэл бодогч</h2><p class="sub"><i>ax</i>² + <i>bx</i> + <i>c</i> = 0 тэгшитгэлийн коэффициентүүдийг оруулахад дискриминант, шийдийг бодож өгнө.</p>
+<div class="solver"><label>a<input id="sa" type="number" value="1" step="any"></label><label>b<input id="sb" type="number" value="-5" step="any"></label><label>c<input id="sc" type="number" value="6" step="any"></label><button id="go">Бодох</button></div><div class="res" id="sres"></div></section>
+<section id="quiz"><h2>Өөрийгөө шалгах</h2><p class="sub">Зөв хариулт бүр +10 оноо. Асуултууд дээрээс сонгосон ангид тааруулагдана.</p><div id="qz"></div></section>
+<section id="fb"><h2>Санал хүсэлт</h2><p class="sub">Дутуу томьёо, алдаа, шинэ санаагаа бичээрэй. Бид уншиж засна.</p>
+<div class="ai"><div class="bar"><select id="fbt" aria-label="Төрөл"><option>Дутуу томьёо</option><option>Алдаа</option><option>Санал</option></select></div>
+<textarea id="fbm" placeholder="Юу засах, нэмэх вэ?" maxlength="1000"></textarea>
+<div class="bar"><button id="fbs" class="opt">Илгээх</button><span id="fbr" class="why"></span></div><div id="fbl" hidden></div></div></section>
+<section id="team"><h2>Манай баг</h2><p class="sub">Энэ сайтыг хамтдаа бүтээсэн гишүүд.</p><div class="team" id="tm"></div></section>
+</div></main>
+<footer><div class="wrap">Математикийн багийн төсөл · Жил хагасын дүнгийн ажил</div></footer>
+<script>
+const E=id=>document.getElementById(id),out=E("out"),q=E("q");
+const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const fm=s=>s.replace(/\^\{([^}]*)\}|\^(−?\d+|[a-zA-Zα-ω])/g,(_,a,b)=>`<sup>${a||b}</sup>`)
+.replace(/_\{([^}]*)\}|_(\d+|[a-zA-Zα-ω])/g,(_,a,b)=>`<sub>${a||b}</sub>`)
+.replace(/√\[([^\]]*)\]/g,(_,x)=>`√<span class="rt">${x}</span>`)
+.replace(/\{([^{}|]*)\|([^{}]*)\}/g,(_,a,b)=>f(a,b));
+const S={M:"Математик",U:"Хэмжих нэгж"};
+const DATA=`
+1-4~M~Үйлдэл~Нэмэх, үржих солих~a + b = b + a, a · b = b · a
+1-4~M~Үйлдэл~Нэмэх ба хасахын холбоо~a + b − b = a
+2-5~M~Үйлдэл~Үржих ба хуваахын холбоо~a · b : b = a
+3-6~M~Үйлдэл~Нийлбэрт үржүүлэх~a(b + c) = ab + ac
+2-5~M~Бодлого~Нийт үнэ~Үнэ = нэгжийн үнэ · тоо
+3-8~M~Бодлого~Зам, хурд, хугацаа~S = v · t, v = {S|t}, t = {S|v}
+4-8~M~Бодлого~Ажил~A = p · t
+4-7~M~Бутархай~Ижил хуваарьтай~{a|c} + {b|c} = {a + b|c}
+5-8~M~Бутархай~Янз бүрийн хуваарьтай~{a|b} + {c|d} = {ad + bc|bd}
+5-8~M~Бутархай~Үржүүлэх~{a|b} · {c|d} = {ac|bd}
+5-8~M~Бутархай~Хуваах~{a|b} : {c|d} = {ad|bc}
+5-9~M~Харьцаа, хувь~Тооны хувь~a-ын p% = a · {p|100}
+5-9~M~Харьцаа, хувь~Пропорц~{a|b} = {c|d} ⇒ ad = bc
+5-9~M~Харьцаа, хувь~Хувиар өсөх~Шинэ утга = a · (1 + {p|100})
+6-9~M~Статистик~Арифметик дундаж~x̄ = {x_1 + x_2 + … + x_n|n}
+1-5~M~Хавтгай дүрс~Тэгш өнцөгт~P = 2(a + b), S = ab
+1-5~M~Хавтгай дүрс~Квадрат~P = 4a, S = a^2
+4-8~M~Хавтгай дүрс~Параллелограмм~S = a · h
+4-8~M~Хавтгай дүрс~Гурвалжин~S = {1|2}ah
+4-8~M~Хавтгай дүрс~Трапец~S = {a + b|2} · h
+5-9~M~Хавтгай дүрс~Тойрог~C = 2πr, S = πr^2
+7-9~M~Хавтгай дүрс~Дугын урт ба сектор~l = {πrα|180}, S = {πr^2α|360}
+7-9~M~Гурвалжин~Өнцгийн нийлбэр~α + β + γ = 180°
+7-9~M~Гурвалжин~Пифагорын теорем~a^2 + b^2 = c^2
+8-10~M~Гурвалжин~Герон~S = √[p(p − a)(p − b)(p − c)], p = {a + b + c|2}
+8-10~M~Гурвалжин~Олон өнцөгтийн өнцгийн нийлбэр~(n − 2) · 180°
+9-12~M~Гурвалжин~Синусын теорем~{a|sin α} = {b|sin β} = {c|sin γ} = 2R
+9-12~M~Гурвалжин~Косинусын теорем~c^2 = a^2 + b^2 − 2ab cos γ
+5-9~M~Эзлэхүүн~Тэгш өнцөгт параллелепипед~V = abc, S = 2(ab + bc + ca)
+5-9~M~Эзлэхүүн~Куб~V = a^3, S = 6a^2
+9-12~M~Эзлэхүүн~Призм~V = S_{суурь} · h
+9-12~M~Эзлэхүүн~Цилиндр~V = πr^2h, S = 2πr(r + h)
+9-12~M~Эзлэхүүн~Пирамид, конус~V = {1|3}S_{суурь}h
+9-12~M~Эзлэхүүн~Бөмбөрцөг~V = {4|3}πr^3, S = 4πr^2
+7-9~M~Алгебр~Нийлбэрийн квадрат~(a + b)^2 = a^2 + 2ab + b^2
+7-9~M~Алгебр~Зөрүүний квадрат~(a − b)^2 = a^2 − 2ab + b^2
+7-9~M~Алгебр~Квадратуудын зөрүү~a^2 − b^2 = (a − b)(a + b)
+8-10~M~Алгебр~Куб~(a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3
+8-10~M~Алгебр~Кубуудын нийлбэр, зөрүү~a^3 ± b^3 = (a ± b)(a^2 ∓ ab + b^2)
+8-12~M~Зэрэг~Үржвэр, ноогдвор~a^m · a^n = a^{m+n}, a^m : a^n = a^{m−n}
+8-12~M~Зэрэг~Зэргийн зэрэг~(a^m)^n = a^{mn}, a^0 = 1, a^{−n} = {1|a^n}
+8-12~M~Зэрэг~Язгуур~√[ab] = √[a] · √[b], a^{1/n} = ⁿ√a
+8-9~M~Тэгшитгэл~Шугаман тэгшитгэл~ax + b = 0 ⇒ x = {−b|a}
+8-12~M~Тэгшитгэл~Дискриминант~D = b^2 − 4ac
+8-12~M~Тэгшитгэл~Квадрат тэгшитгэлийн шийд~x = {−b ± √[D]|2a}
+9-12~M~Тэгшитгэл~Виетийн теорем~x_1 + x_2 = {−b|a}, x_1x_2 = {c|a}
+8-12~M~Функц~Шулууны тэгшитгэл~y = kx + b, k = {y_2 − y_1|x_2 − x_1}
+9-12~M~Функц~Параболын орой~x_0 = {−b|2a}, y_0 = y(x_0)
+9-12~M~Функц~Хоёр цэгийн зай~d = √[(x_2 − x_1)^2 + (y_2 − y_1)^2]
+9-12~M~Функц~Хэрчмийн дунд цэг~M({x_1 + x_2|2}; {y_1 + y_2|2})
+10-12~M~Логарифм~Тодорхойлолт~log_a b = x ⇔ a^x = b
+10-12~M~Логарифм~Үржвэр, ноогдвор~log_a(xy) = log_a x + log_a y, log_a{x|y} = log_a x − log_a y
+10-12~M~Логарифм~Зэрэг, суурь солих~log_a x^n = n · log_a x, log_a x = {log_c x|log_c a}
+10-12~M~Тригонометр~Үндсэн ижилсэл~sin^2α + cos^2α = 1
+10-12~M~Тригонометр~Тангенс~tg α = {sin α|cos α}, ctg α = {cos α|sin α}
+10-12~M~Тригонометр~Нийлбэрийн синус~sin(α ± β) = sin α cos β ± cos α sin β
+10-12~M~Тригонометр~Нийлбэрийн косинус~cos(α ± β) = cos α cos β ∓ sin α sin β
+10-12~M~Тригонометр~Хоёрдахин өнцөг~sin 2α = 2 sin α cos α, cos 2α = cos^2α − sin^2α
+10-12~M~Тригонометр~Онцгой утга~sin 30° = {1|2}, sin 45° = {√[2]|2}, sin 60° = {√[3]|2}
+10-12~M~Прогресс~Арифметик~a_n = a_1 + (n − 1)d, S_n = {(a_1 + a_n)n|2}
+10-12~M~Прогресс~Геометр~b_n = b_1q^{n−1}, S_n = {b_1(q^n − 1)|q − 1}
+10-12~M~Прогресс~Төгсгөлгүй буурах~S = {b_1|1 − q}, |q| &lt; 1
+10-12~M~Магадлал~Классик магадлал~P(A) = {m|n}
+10-12~M~Магадлал~Нийлбэр~P(A ∪ B) = P(A) + P(B) − P(A ∩ B)
+10-12~M~Магадлал~Сэлгэмэл, хэсэглэл~P_n = n!, A_n^k = {n!|(n − k)!}
+10-12~M~Магадлал~Хослол~C_n^k = {n!|k!(n − k)!}
+11-12~M~Уламжлал~Зэргийн функц~(x^n)′ = nx^{n−1}
+11-12~M~Уламжлал~Үржвэр, ноогдвор~(uv)′ = u′v + uv′, ({u|v})′ = {u′v − uv′|v^2}
+11-12~M~Уламжлал~Үндсэн функцүүд~(sin x)′ = cos x, (cos x)′ = −sin x, (e^x)′ = e^x, (ln x)′ = {1|x}
+11-12~M~Интеграл~Зэргийн функц~∫ x^n dx = {x^{n+1}|n + 1} + C, n ≠ −1
+11-12~M~Интеграл~Ньютон–Лейбниц~∫_a^b f(x) dx = F(b) − F(a)
+1-4~U~Урт~Метр, сантиметр~1 м = 100 см = 1000 мм
+1-4~U~Урт~Километр~1 км = 1000 м, 1 см = 10 мм
+1-4~U~Масс~Килограмм~1 кг = 1000 гр
+1-4~U~Масс~Тонн, миллиграмм~1 тн = 1000 кг, 1 гр = 1000 мг
+1-4~U~Эзлэхүүн~Литр~1 л = 1000 мл = 1 дм^3
+2-5~U~Эзлэхүүн~Куб метр~1 м^3 = 1000 л, 1 мл = 1 см^3
+1-3~U~Хугацаа~Цаг, минут~1 цаг = 60 мин, 1 мин = 60 сек
+1-3~U~Хугацаа~Хоног, долоо хоног~1 хоног = 24 цаг, 1 долоо хоног = 7 хоног
+1-4~U~Хугацаа~Жил~1 жил = 12 сар = 365 хоног, 1 зуун = 100 жил
+4-7~U~Талбай~Талбайн нэгж~1 м^2 = 10 000 см^2, 1 га = 10 000 м^2, 1 км^2 = 100 га
+5-9~U~Хурд~Хурдны нэгж~1 м/с = 3,6 км/цаг
+5-12~U~Мэдээлэл~Мэдээллийн нэгж~1 байт = 8 бит, 1 КБ = 1024 байт, 1 МБ = 1024 КБ
+1-3~M~Тоо~Орны утга~(abc) = 100a + 10b + c
+1-3~M~Тоо~Тэг ба нэгийн шинж~a + 0 = a, a · 1 = a, a · 0 = 0
+3-5~M~Тоо~Рим цифр~I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1000
+5-7~M~Тоо~Хуваагдах шинж~2: сүүлийн цифр тэгш; 5: 0 эсвэл 5-аар төгсөнө; 3 ба 9: цифрийн нийлбэр 3 (9)-д хуваагдана; 4: сүүлийн 2 цифр 4-д хуваагдана
+5-7~M~Тоо~Үлдэгдэлтэй хуваах~a = b · q + r, 0 ≤ r &lt; b
+5-8~M~Тоо~Ерөнхий хуваагч, хуваагдагч~ХИЕХ(a, b) · ХБЕХ(a, b) = a · b
+6-8~M~Тоо~Аравтын бутархай~0,1 = {1|10}, 0,01 = {1|100}, 0,001 = {1|1000}
+3-6~M~Үйлдэл~Үйлдлийн дараалал~1) хаалт, 2) зэрэг, 3) үржих, хуваах, 4) нэмэх, хасах
+1-4~M~Үйлдэл~Нэмэх, хасах~нийлбэр − нэмэгдэхүүн = нөгөө нэмэгдэхүүн, хасагдагч − зөрүү = хасагч
+2-5~M~Үйлдэл~Үржих, хуваах~үржвэр : үржигдэхүүн = нөгөө үржигдэхүүн, хуваагдагч = хуваагч · ноогдвор
+5-7~M~Бутархай~Хураах~{ak|bk} = {a|b}
+5-7~M~Бутархай~Холимог тоо~a{b|c} = {ac + b|c}
+6-7~M~Сөрөг тоо~Тэмдгийн дүрэм~(−a)(−b) = ab, (−a) · b = −ab, a − (−b) = a + b
+6-8~M~Сөрөг тоо~Модуль~|a| = a (a ≥ 0), |a| = −a (a &lt; 0)
+8-10~M~Сөрөг тоо~Модулийн шинж~|ab| = |a| · |b|, |a + b| ≤ |a| + |b|
+5-8~M~Харьцаа, хувь~Шууд ба урвуу пропорц~y = kx (шууд), y = {k|x} (урвуу)
+5-8~M~Харьцаа, хувь~Хувь~Хувь = {хэсэг|бүхэл} · 100%
+8-11~M~Харьцаа, хувь~Нийлмэл хүү~S = P(1 + {p|100})^n
+6-9~M~Статистик~Медиан, моод~Медиан: эрэмбэлсэн цувааны дунд утга; Моод: хамгийн олон давтагдах утга
+7-10~M~Статистик~Хэлбэлзлийн хүрээ~R = x_{max} − x_{min}
+10-12~M~Статистик~Дисперс~D = {(x_1 − x̄)^2 + … + (x_n − x̄)^2|n}
+10-12~M~Статистик~Стандарт хазайлт~σ = √[D]
+4-8~M~Хавтгай дүрс~Ромб~S = {d_1d_2|2}, S = ah
+4-8~M~Хавтгай дүрс~Квадратын диагональ~d = a√[2]
+5-9~M~Хавтгай дүрс~Цагираг~S = π(R^2 − r^2)
+7-9~M~Гурвалжин~Тэгш өнцөгт гурвалжин~S = {1|2}ab, c^2 = a^2 + b^2
+7-9~M~Гурвалжин~Гадаад өнцөг~Гадаад өнцөг = үл зэргэлдээ хоёр дотоод өнцгийн нийлбэр
+7-9~M~Гурвалжин~Гурвалжны тэнцэтгэл биш~a + b &gt; c, |a − b| &lt; c
+7-9~M~Гурвалжин~Дундаж шугам~m = {a|2}
+7-9~M~Гурвалжин~Тэгш талт гурвалжин~S = {a^2√[3]|4}, h = {a√[3]|2}
+8-10~M~Гурвалжин~Талбай ба өндөр~S = {1|2}ah, h = {2S|a}
+8-10~M~Гурвалжин~Төсөөтэй дүрс~k = {a_1|a_2}, {S_1|S_2} = k^2
+8-10~M~Гурвалжин~Медиан~Медианууд огтлолцох цэгээрээ 2 : 1 харьцаагаар хуваагдана
+8-10~M~Гурвалжин~Биссектрис~{a|b} = {x|y}
+8-11~M~Гурвалжин~Багтсан, багтаасан тойрог~r = {S|p}, R = {abc|4S}
+8-10~M~Гурвалжин~Тэгш өнцөгт гурвалжны тригонометр~sin α = {эсрэг катет|гипотенуз}, cos α = {хөрш катет|гипотенуз}, tg α = {эсрэг катет|хөрш катет}
+9-12~M~Гурвалжин~Синусаар талбай~S = {1|2}ab sin γ
+8-10~M~Тойрог~Багтсан өнцөг~Багтсан өнцөг = {1|2} · (хамарсан нум)
+8-10~M~Тойрог~Хөндлөн хэрчмүүд~AM · MB = CM · MD
+8-10~M~Тойрог~Шүргэгч~Шүргэгч ⊥ радиус, (шүргэгч)^2 = AC · AD
+8-10~M~Тойрог~Тойргийн тэгшитгэл~(x − a)^2 + (y − b)^2 = r^2
+8-10~M~Дөрвөн өнцөгт~Өнцгийн нийлбэр~Дотоод өнцгийн нийлбэр = 360°
+8-10~M~Дөрвөн өнцөгт~Тойрогт багтсан~α + γ = 180°, β + δ = 180°
+8-10~M~Дөрвөн өнцөгт~Тойрог багтаасан~a + c = b + d
+8-11~M~Координат~Цэгээс шулуун хүртэл зай~d = {∣Ax_0 + By_0 + C∣|√[A^2 + B^2]}
+8-11~M~Координат~Шулууны ерөнхий тэгшитгэл~Ax + By + C = 0
+8-11~M~Координат~Цэг ба налуугаар~y − y_0 = k(x − x_0)
+8-11~M~Координат~Хоёр цэгээр~{x − x_1|x_2 − x_1} = {y − y_1|y_2 − y_1}
+8-11~M~Координат~Параллел, перпендикуляр~k_1 = k_2 (параллел), k_1k_2 = −1 (перпендикуляр)
+10-12~M~Координат~Эллипс~{x^2|a^2} + {y^2|b^2} = 1
+10-12~M~Координат~Гипербол~{x^2|a^2} − {y^2|b^2} = 1
+10-12~M~Координат~Парабол~y^2 = 2px
+9-12~M~Вектор~Урт~|a| = √[x^2 + y^2]
+9-12~M~Вектор~Скаляр үржвэр~a · b = |a||b| cos φ = x_1x_2 + y_1y_2
+9-12~M~Вектор~Хоорондох өнцөг~cos φ = {x_1x_2 + y_1y_2|√[x_1^2 + y_1^2] · √[x_2^2 + y_2^2]}
+9-12~M~Вектор~Перпендикуляр, коллинеар~a ⊥ b ⇔ a · b = 0, a ∥ b ⇔ x_1y_2 = x_2y_1
+9-12~M~Вектор~Хэрчмийг хуваах~x = {x_1 + λx_2|1 + λ}, y = {y_1 + λy_2|1 + λ}
+9-12~M~Эзлэхүүн~Конусын хажуу гадаргуу~S_{хажуу} = πrl, l = √[r^2 + h^2]
+9-12~M~Эзлэхүүн~Хэрчмэл конус~V = {1|3}πh(R^2 + Rr + r^2)
+9-12~M~Эзлэхүүн~Параллелепипедийн диагональ~d = √[a^2 + b^2 + c^2]
+9-12~M~Эзлэхүүн~Эйлерийн томьёо~(оройн тоо) − (ирмэгийн тоо) + (талсын тоо) = 2
+9-12~M~Эзлэхүүн~Призмийн хажуу гадаргуу~S_{хажуу} = P_{суурь} · h
+7-9~M~Алгебр~Нийтлэг үржигдэхүүн~ax + ay = a(x + y)
+7-9~M~Алгебр~Гурван гишүүний квадрат~(a + b + c)^2 = a^2 + b^2 + c^2 + 2ab + 2bc + 2ca
+8-10~M~Алгебр~Квадрат гурван гишүүнт~ax^2 + bx + c = a(x − x_1)(x − x_2)
+8-10~M~Алгебр~Бүтэн квадрат ялгах~x^2 + px + q = (x + {p|2})^2 − {p^2|4} + q
+5-8~M~Зэрэг~Зэргийн тодорхойлолт~a^n = a · a · … · a (n удаа)
+8-12~M~Зэрэг~Язгуурын шинж~(√[a])^2 = a, √[a^2] = |a|, √[{a|b}] = {√[a]|√[b]}
+8-12~M~Зэрэг~Хуваарийн иррационал байдлыг арилгах~{a|√[b]} = {a√[b]|b}
+9-12~M~Зэрэг~Бутархай зэрэг~a^{m/n} = ⁿ√[a^m]
+8-12~M~Тэгшитгэл~Модультай тэгшитгэл~|x| = a ⇔ x = ±a (a ≥ 0)
+9-12~M~Тэгшитгэл~Иррациональ тэгшитгэл~√[f(x)] = g(x) ⇒ f(x) = g^2(x), g(x) ≥ 0
+10-12~M~Тэгшитгэл~Үзүүлэтгэлт тэгшитгэл~a^{f(x)} = a^{g(x)} ⇒ f(x) = g(x)
+10-12~M~Тэгшитгэл~Логарифм тэгшитгэл~log_a f(x) = log_a g(x) ⇒ f(x) = g(x) &gt; 0
+8-10~M~Тэнцэтгэл биш~Шугаман~ax &gt; b: a &gt; 0 үед x &gt; {b|a}, a &lt; 0 үед x &lt; {b|a}
+8-10~M~Тэнцэтгэл биш~Модультай~|x| &lt; a ⇔ −a &lt; x &lt; a, |x| &gt; a ⇔ x &lt; −a эсвэл x &gt; a
+9-12~M~Тэнцэтгэл биш~Квадрат (a &gt; 0)~ax^2 + bx + c &lt; 0 ⇔ x_1 &lt; x &lt; x_2
+9-12~M~Тэнцэтгэл биш~Кошигийн тэнцэтгэл биш~{a + b|2} ≥ √[ab] (a, b ≥ 0)
+7-10~M~Тэгшитгэлийн систем~Крамерын дүрэм~x = {D_x|D}, y = {D_y|D}, D = a_1b_2 − a_2b_1
+8-12~M~Функц~Тэгш, сондгой функц~f(−x) = f(x) (тэгш), f(−x) = −f(x) (сондгой)
+8-12~M~Функц~Урвуу пропорциональ функц~y = {k|x}
+9-12~M~Функц~Нийлмэл функц~(f ∘ g)(x) = f(g(x))
+9-12~M~Функц~Параболын оройн хэлбэр~y = a(x − x_0)^2 + y_0
+10-12~M~Функц~Үзүүлэтгэлт ба логарифм функц~y = a^x, y = log_a x
+10-12~M~Функц~Синусоид~y = A sin(ωx + φ), T = {2π|ω}
+8-10~M~Тригонометр~Радиан~α_{рад} = {π|180} · α°, 1 рад ≈ 57,3°
+9-12~M~Тригонометр~Тэгш, сондгой~sin(−α) = −sin α, cos(−α) = cos α, tg(−α) = −tg α
+9-12~M~Тригонометр~Хураах томьёо~sin(90° − α) = cos α, sin(180° − α) = sin α, cos(180° − α) = −cos α
+10-12~M~Тригонометр~Хоёрдахин өнцгийн тангенс~tg 2α = {2tg α|1 − tg^2α}
+10-12~M~Тригонометр~Хагас өнцөг~sin^2{α|2} = {1 − cos α|2}, cos^2{α|2} = {1 + cos α|2}
+10-12~M~Тригонометр~Нийлбэрийг үржвэр болгох~sin α + sin β = 2 sin{α + β|2} cos{α − β|2}
+10-12~M~Тригонометр~Үржвэрийг нийлбэр болгох~sin α cos β = {1|2}(sin(α + β) + sin(α − β))
+10-12~M~Тригонометр~Тангенсийн нийлбэр~tg(α ± β) = {tg α ± tg β|1 ∓ tg α tg β}
+10-12~M~Тригонометр~Нэмэлт ижилслүүд~1 + tg^2α = {1|cos^2α}, 1 + ctg^2α = {1|sin^2α}
+10-12~M~Тригонометр~Онцгой утга 2~cos 30° = {√[3]|2}, cos 60° = {1|2}, tg 30° = {√[3]|3}, tg 45° = 1, tg 60° = √[3]
+10-12~M~Тригонометр~Тригонометр тэгшитгэл~sin x = a ⇒ x = (−1)^k arcsin a + πk, cos x = a ⇒ x = ± arccos a + 2πk, tg x = a ⇒ x = arctg a + πk
+9-12~M~Прогресс~Арифметик шинж~d = a_{n+1} − a_n, a_n = {a_{n−1} + a_{n+1}|2}
+9-12~M~Прогресс~Арифметик нийлбэр (2)~S_n = {2a_1 + (n − 1)d|2} · n
+9-12~M~Прогресс~Геометр шинж~q = {b_{n+1}|b_n}, b_n^2 = b_{n−1}b_{n+1}
+9-12~M~Комбинаторик~Үржвэрийн дүрэм~N = n_1 · n_2 · … · n_k
+9-12~M~Комбинаторик~Хослолын шинж~C_n^k = C_n^{n−k}, C_n^0 = C_n^n = 1
+10-12~M~Комбинаторик~Ньютоны биномиал~(a + b)^n = C_n^0a^n + C_n^1a^{n−1}b + … + C_n^nb^n
+10-12~M~Магадлал~Нөхцөлт магадлал~P(A/B) = {P(AB)|P(B)}
+10-12~M~Магадлал~Үржвэр~P(AB) = P(A) · P(B/A)
+10-12~M~Магадлал~Эсрэг үзэгдэл~P(Ā) = 1 − P(A)
+11-12~M~Магадлал~Бернуллийн схем~P_n(k) = C_n^kp^kq^{n−k}, q = 1 − p
+11-12~M~Магадлал~Математик хүлээлт~M(X) = x_1p_1 + x_2p_2 + … + x_np_n
+9-12~M~Олонлог~Элементийн тоо~|A ∪ B| = |A| + |B| − |A ∩ B|
+11-12~M~Хязгаар~Гайхамшигт хязгаар~lim_{x→0}{sin x|x} = 1, lim_{n→∞}(1 + {1|n})^n = e
+11-12~M~Хязгаар~Хязгаарын шинж~lim(f ± g) = lim f ± lim g, lim(f · g) = lim f · lim g
+11-12~M~Уламжлал~Тодорхойлолт~f′(x) = lim_{Δx→0}{f(x + Δx) − f(x)|Δx}
+11-12~M~Уламжлал~Шүргэгчийн тэгшитгэл~y = f(x_0) + f′(x_0)(x − x_0)
+11-12~M~Уламжлал~Нийлмэл функц~(f(g(x)))′ = f′(g(x)) · g′(x)
+11-12~M~Уламжлал~Үзүүлэтгэлт, логарифм~(a^x)′ = a^x ln a, (log_a x)′ = {1|x ln a}
+11-12~M~Уламжлал~Тангенс, язгуур~(tg x)′ = {1|cos^2x}, (√[x])′ = {1|2√[x]}
+11-12~M~Уламжлал~Экстремум~f′(x_0) = 0 ба f′-ийн тэмдэг солигдвол x_0 нь экстремум цэг
+11-12~M~Уламжлал~Физик утга~v = s′(t), a = v′(t)
+11-12~M~Интеграл~Үндсэн интегралууд~∫ sin x dx = −cos x + C, ∫ cos x dx = sin x + C, ∫ e^x dx = e^x + C
+11-12~M~Интеграл~Логарифм~∫ {1|x} dx = ln|x| + C
+11-12~M~Интеграл~Талбай~S = ∫_a^b f(x) dx
+11-12~M~Интеграл~Эргэлтийн биет~V = π∫_a^b f^2(x) dx
+12~M~Интеграл~Хэсэгчлэн интегралчлах~∫ u dv = uv − ∫ v du
+12~M~Комплекс тоо~Хийсвэр нэгж~i^2 = −1, z = a + bi
+12~M~Комплекс тоо~Модуль ба хоршоо~|z| = √[a^2 + b^2], z̄ = a − bi
+5-9~U~Өнцөг~Өнцгийн нэгж~1° = 60′ = 3600″, 1 тойрог = 360° = 2π рад
+1-6~U~Тоо~Том тоо~1 мянга = 10^3, 1 сая = 10^6, 1 тэрбум = 10^9
+1-3~U~Урт~Дециметр~1 дм = 10 см, 1 м = 10 дм
+`.trim().split("\n").map((l,k)=>{const [g,s,t,n,x]=l.split("~"),[a,b]=g.split("-").map(Number);return{a,b:b||a,s,t,n,x:fm(x),k}});
+(()=>{const so=Object.keys(S),tm={},tf={};DATA.forEach(d=>{const t=d.s+d.t;tm[t]=Math.min(tm[t]??99,d.a);tf[t]??=d.k});DATA.sort((x,y)=>so.indexOf(x.s)-so.indexOf(y.s)||tm[x.s+x.t]-tm[y.s+y.t]||tf[x.s+x.t]-tf[y.s+y.t]||x.k-y.k)})();
+let G="all",SJ="all",FAV=new Set();
+try{FAV=new Set(JSON.parse(localStorage.getItem("fav2")||"[]"))}catch(e){}
+function chip(el,v,t,set){const b=document.createElement("button");b.textContent=t;b.dataset.v=v;b.onclick=()=>{set(v);render()};el.appendChild(b)}
+chip(E("gr"),"all","Бүх анги",v=>G=v);for(let i=1;i<=12;i++)chip(E("gr"),i,i,v=>G=+v);
+chip(E("sj"),"all","Бүх хичээл",v=>SJ=v);Object.keys(S).forEach(k=>chip(E("sj"),k,S[k],v=>SJ=v));chip(E("sj"),"fav","★ Хадгалсан",v=>SJ=v);
+out.onclick=e=>{const b=e.target.closest(".star");if(!b)return;const k=+b.dataset.k;FAV.has(k)?FAV.delete(k):FAV.add(k);try{localStorage.setItem("fav2",JSON.stringify([...FAV]))}catch(x){}if(SJ==="fav")render();else b.setAttribute("aria-pressed",FAV.has(k))};
+function render(){
+ const s=q.value.trim().toLowerCase();
+ for(const [id,cur] of [["gr",G],["sj",SJ]])[...E(id).children].forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v==cur)));
+ const L=DATA.filter(d=>(G==="all"||(d.a<=G&&G<=d.b))&&(SJ==="all"||(SJ==="fav"?FAV.has(d.k):d.s===SJ))&&(!s||(S[d.s]+" "+d.t+" "+d.n+" "+d.x.replace(/<[^>]+>/g,"")).toLowerCase().includes(s)));
+ let h=`<p class="sub">${G==="all"?"1–12-р анги":G+"-р анги"} · ${SJ==="all"?"бүх хичээл":SJ==="fav"?"хадгалсан":S[SJ]} · ${L.length} томьёо</p>`,ps="",pt="";
+ L.forEach(d=>{if(d.s!==ps){h+=`<h2>${S[d.s]}</h2>`;ps=d.s;pt=""}
+  if(d.t!==pt){h+=`<h3>${d.t}</h3>`;pt=d.t}
+  h+=`<div class="row"><button class="star" data-k="${d.k}" aria-pressed="${FAV.has(d.k)}" aria-label="Хадгалах">★</button><div><b>${d.n}</b><span class="bd">${d.a===d.b?d.a:d.a+"–"+d.b}-р анги</span></div><div class="f">${d.x}</div></div>`});
+ out.innerHTML=L.length?h:`<div class="empty">${SJ==="fav"&&!s?"Хадгалсан томьёо алга. Мөр бүрийн ★ дээр дарж хадгална уу.":"Томьёо олдсонгүй. Анги, хичээлээ солих эсвэл өөр үгээр хайгаад үзээрэй."}</div>`;
+}
+q.oninput=render;
+document.getElementById("theme").onclick=()=>{const h=document.documentElement,d=h.dataset.theme?h.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;h.dataset.theme=d?"light":"dark"};
+render();
+const $=id=>document.getElementById(id),num=v=>+(+v).toFixed(4);
+$("prt").onclick=()=>window.print();
+$("go").onclick=()=>{const a=+$("sa").value,b=+$("sb").value,c=+$("sc").value,o=$("sres");
+if(!a){o.innerHTML="<i>a</i> нь 0 байж болохгүй. Тэгвэл тэгшитгэл квадрат биш болно.";return}
+const d=b*b-4*a*c;let h=`<p><i>D</i> = <i>b</i>² − 4<i>ac</i> = (${b})² − 4·(${a})·(${c}) = <b>${num(d)}</b></p>`;
+if(d>0){const x1=(-b+Math.sqrt(d))/(2*a),x2=(-b-Math.sqrt(d))/(2*a);h+=`<p><i>D</i> &gt; 0 тул хоёр шийдтэй: <i>x</i><sub>1</sub> = ${num(x1)}, &nbsp; <i>x</i><sub>2</sub> = ${num(x2)}</p><p>Виетээр шалгая: <i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> = ${num(x1+x2)} = −<i>b</i>/<i>a</i>, &nbsp; <i>x</i><sub>1</sub><i>x</i><sub>2</sub> = ${num(x1*x2)} = <i>c</i>/<i>a</i></p>`}
+else if(d===0)h+=`<p><i>D</i> = 0 тул нэг шийдтэй: <i>x</i> = ${num(-b/(2*a))}</p>`;
+else h+="<p><i>D</i> &lt; 0 тул бодит шийдгүй.</p>";
+o.innerHTML=h};
+$("go").onclick();
+let UID=null,DB=null,OWN=false,ME={n:"",p:0,pub:false};
+try{ME={...ME,...JSON.parse(localStorage.getItem("me")||"{}")}}catch(e){}
+const lvl=p=>Math.floor(p/100)+1;
+function paintMe(init){$("pts").textContent=ME.p;$("lvl").textContent=lvl(ME.p);if(init){$("nick").value=ME.n||"";$("pub").checked=!!ME.pub}
+ $("acc").textContent=UID?"Та нэвтэрсэн байна. Оноо таны бүртгэлд хадгалагдана.":"Зочин горим: оноо зөвхөн энэ төхөөрөмж дээр хадгалагдана. Эрэмбийн хүснэгт, санал илгээх нь Claude-д нэвтэрсэн үед ажиллана.";$("lb").hidden=!DB}
+async function saveMe(){try{localStorage.setItem("me",JSON.stringify(ME))}catch(e){}
+ if(DB&&UID)try{await DB.doc("scores/"+UID).set({n:ME.n||"Сурагч",p:ME.p,pub:!!ME.pub,t:Date.now()})}catch(e){}}
+$("nsave").onclick=()=>{const n=$("nick").value.trim().slice(0,20),p=$("pub").checked;if(p&&!n){$("acc").textContent="Эрэмбийн хүснэгтэд оролцохын тулд нэр эсвэл хоч бичнэ үү.";return}ME.n=n;ME.pub=p;saveMe();paintMe()};
+const BANK=`1~1 кг = ? гр~100|1000|10|10000~1~1 кг = 1000 гр.
+2~7 · 8 = ?~54|56|64|48~1~7 · 8 = 56.
+3~1 цаг = ? мин~30|60|100|90~1~1 цаг = 60 мин.
+4~Тал нь 5 см квадратын талбай?~20 см²|25 см²|10 см²|15 см²~1~S = a^2 = 25.
+5~3/4 + 1/4 = ?~1|4/8|3/16|1/2~0~Хуваарь ижил тул 4/4 = 1.
+5~150-ийн 20% нь хэд вэ?~20|30|40|15~1~150 · 0,2 = 30.
+6~(−3) · (−4) = ?~−12|12|−7|7~1~Хоёр сөрөг тооны үржвэр эерэг.
+6~Урт 6, өргөн 4 тэгш өнцөгтийн периметр?~24|20|10|48~1~P = 2(6 + 4) = 20.
+7~(a + b)^2 = ?~a^2 + b^2|a^2 + 2ab + b^2|a^2 − 2ab + b^2|2a + 2b~1~Нийлбэрийн квадрат.
+7~Гурвалжны дотоод өнцгийн нийлбэр?~90°|180°|360°|270°~1~α + β + γ = 180°.
+7~Катет нь 3 ба 4 бол гипотенуз?~5|6|7|25~0~c^2 = 9 + 16 = 25, c = 5.
+8~x^2 − 5x + 6 = 0 тэгшитгэлийн шийд?~2 ба 3|−2 ба −3|1 ба 6|5 ба 6~0~D = 1, x = (5 ± 1)/2.
+8~2^3 · 2^4 = ?~2^7|2^12|4^7|2^1~0~Зэргүүд нэмэгдэнэ: 3 + 4 = 7.
+8~Суурь нь 4 ба 6, өндөр нь 5 трапецийн талбай?~25|50|30|10~0~S = (4 + 6)/2 · 5 = 25.
+9~r = 3 тойргийн урт?~6π|9π|3π|12π~0~C = 2πr = 6π.
+9~A(0; 0), B(3; 4) цэгийн хоорондох зай?~5|7|25|1~0~√(9 + 16) = 5.
+9~r = 2, h = 5 цилиндрийн эзлэхүүн?~20π|10π|40π|14π~0~V = πr^2h = 20π.
+10~log_2 8 = ?~2|3|4|8~1~2^3 = 8.
+10~sin^2α + cos^2α = ?~0|1|2|sin 2α~1~Тригонометрийн үндсэн ижилсэл.
+10~a_1 = 3, d = 4 бол a_5 = ?~15|19|23|16~1~a_5 = 3 + 4 · 4 = 19.
+11~(x^3)′ = ?~3x^2|x^2|3x|x^4/4~0~(x^n)′ = nx^{n−1}.
+11~∫ 2x dx = ?~x^2 + C|2 + C|x + C|2x^2 + C~0~Зэргийн функцийн интеграл.
+11~6 талт шоог шидэхэд тэгш тоо буух магадлал?~1/6|1/3|1/2|2/3~2~6 боломжоос 3 нь тэгш: 3/6 = 1/2.
+12~lim_{x→0} (sin x)/x = ?~0|1|∞|−1~1~Гайхамшигт хязгаар.
+12~i^2 = ?~1|−1|i|0~1~Хийсвэр нэгжийн тодорхойлолт.
+12~∫_0^1 x dx = ?~0|1/2|1|2~1~[x^2/2] нь 0-оос 1 хүртэл = 1/2.`.trim().split("\n").map(l=>{const [g,q,o,i,e]=l.split("~");return{g:+g,q:fm(q),o:o.split("|").map(fm),i:+i,e:fm(e)}});
+let QR=[],sc=0,ans=0;
+function quiz(){const pool=BANK.filter(z=>G==="all"||z.g<=G);QR=pool.sort(()=>Math.random()-.5).slice(0,8);sc=0;ans=0;
+ $("qz").innerHTML=QR.map((z,i)=>`<div class="qq"><p><b>${i+1}.</b> ${z.q}</p>`+z.o.map((o,j)=>`<button class="opt" data-i="${i}" data-j="${j}">${o}</button>`).join("")+`<p class="why" hidden>${z.e}</p></div>`).join("")+`<p class="score" id="score">Зөв хариулсан: 0 / ${QR.length}</p><button id="again" class="opt">Шинэ асуулт авах</button>`}
+$("qz").onclick=e=>{const b=e.target.closest(".opt");if(!b)return;if(b.id==="again")return quiz();const g=b.parentNode;if(g.dataset.d)return;g.dataset.d=1;
+ const j=+b.dataset.j,z=QR[+b.dataset.i];b.classList.add(j===z.i?"ok":"no");g.querySelectorAll(".opt")[z.i].classList.add("ok");g.querySelector(".why").hidden=false;ans++;
+ if(j===z.i){sc++;ME.p+=10}
+ let x="";if(ans===QR.length&&sc===QR.length){ME.p+=20;x=" · бүгд зөв тул +20 бонус"}
+ $("score").textContent=`Зөв хариулсан: ${sc} / ${QR.length} · +${sc*10} оноо${x}`;saveMe();paintMe()};
+quiz();
+async function loadFb(){try{const sn=await DB.collection("feedback").get(),all=[];sn.docs.forEach(d=>{const x=d.data();for(const k in x)if(k[0]==="m"&&x[k]&&x[k].text)all.push(x[k])});all.sort((a,b)=>b.t-a.t);
+ const el=$("fbl");el.hidden=false;el.innerHTML="<h3>Ирсэн саналууд (зөвхөн эзэнд харагдана)</h3>";
+ all.slice(0,50).forEach(m=>{const p=document.createElement("div");p.className="fbi";p.textContent=`[${m.k}] ${m.name}: ${m.text}`;el.appendChild(p)});
+ if(!all.length)el.appendChild(document.createTextNode("Одоогоор санал ирээгүй."))}catch(e){}}
+$("fbs").onclick=async()=>{const t=$("fbm").value.trim(),r=$("fbr");
+ if(t.length<5){r.textContent="Хэт богино байна. Дор хаяж 5 тэмдэгт бичнэ үү.";return}
+ if(!DB){r.textContent="Санал илгээхийн тулд Claude-д нэвтэрсэн байх шаардлагатай.";return}
+ const k="m"+Date.now(),v={k:$("fbt").value,text:t.slice(0,1000),name:ME.n||"Сурагч",g:String(G),t:Date.now()},ref=DB.doc("feedback/"+UID);
+ try{await ref.update({[k]:v})}catch(e){try{await ref.set({[k]:v})}catch(x){r.textContent="Илгээж чадсангүй. Дахин оролдоно уу.";return}}
+ $("fbm").value="";r.textContent="Баярлалаа! Саналыг хүлээн авлаа.";if(OWN)loadFb()};
+paintMe(1);
+(async()=>{try{const cl=window.claude;if(!cl)return;const u=await cl.use("user"),d=await cl.use("db");
+ if(u&&d){UID=await u.id();if(UID){DB=d;OWN=!!(await u.canEdit())}}
+ if(DB){try{const s=await DB.doc("scores/"+UID).get();if(s.exists){const x=s.data();ME.p=Math.max(ME.p,x.p||0);if(x.n&&x.n!=="Сурагч")ME.n=x.n;ME.pub=!!x.pub}}catch(e){}
+  DB.collection("scores").orderBy("p","desc").limit(30).onSnapshot(sn=>{const ol=$("lbl");ol.innerHTML="";
+   sn.docs.filter(d=>d.data().pub).slice(0,10).forEach(d=>{const x=d.data(),li=document.createElement("li");li.textContent=`${x.n} · ${x.p} оноо · түвшин ${lvl(x.p)}`;if(d.id===UID)li.className="me";ol.appendChild(li)});
+   if(!ol.children.length){const li=document.createElement("li");li.textContent="Одоохондоо оролцогч алга. Эхний нь та болоорой.";ol.appendChild(li)}},()=>{});
+  if(OWN)loadFb()}
+ paintMe(1)}catch(e){paintMe(1)}})();
+const TEAM=[["Багийн гишүүн 1","Ахлагч"],["Багийн гишүүн 2","Томьёо цуглуулсан"],["Багийн гишүүн 3","Дизайн"],["Багийн гишүүн 4","Шалгалтын асуулт"]];
+$("tm").innerHTML=TEAM.map(m=>`<div class="mem"><b>${m[0]}</b><small>${m[1]}</small></div>`).join("");
+let img=null;
+E("af").onchange=e=>{img=e.target.files[0]||null;const p=E("apv");if(img){p.src=URL.createObjectURL(img);p.hidden=false}else p.hidden=true;E("aclr").hidden=!img};
+E("aclr").onclick=()=>{E("af").value="";img=null;E("apv").hidden=true;E("aclr").hidden=true};
+document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{E("aq").value=(E("aq").value+" "+b.dataset.p).trim()});
+E("ago").onclick=async()=>{
+ const o=E("aout"),t=E("aq").value.trim();
+ if(!t&&!img){o.textContent="Асуултаа бичих эсвэл зураг оруулна уу.";return}
+ o.textContent="Бодож байна...";E("ago").disabled=true;
+ try{
+  const sm=await window.claude?.use("sample");
+  if(!sm){o.textContent="AI туслах энэ харагдацад ажиллахгүй байна. Claude дотроос нээж үзнэ үү.";return}
+  if(img&&!(await sm.limits()).images){o.textContent="Зураг оруулах боломж энд идэвхгүй байна. Бодлогоо бичиж асууна уу.";return}
+  const cx=((G==="all"?"":G+"-р анги ")+(S[SJ]||"")).trim(),
+  res=await sm(`Чи Монголын сурагчдад зориулсан туслах багш. Монголоор, энгийн хэлээр, товч хариул. Бодлогыг алхам алхмаар тайлбарла, ашигласан томьёогоо нэрлэ. Математик тэмдэглэгээг энгийн текстээр (жишээ нь x^2, √) бич. ${cx?"Сурагч одоо "+cx+"-ийг үзэж байна. ":""}Сурагчийн асуулт: ${t||"Зураг дээрх асуултад хариул."}`,{images:img?[img]:undefined,cache:false,onText:({text})=>{o.textContent=text}});
+  o.textContent=res.text;
+ }catch(e){o.textContent=e&&e.code==="rate_limited"?"Хэт олон хүсэлт илгээсэн байна. Түр хүлээгээд дахин оролдоно уу.":e&&e.code==="not_granted"?"Зөвшөөрөл өгөөгүй тул AI ажиллахгүй.":"Алдаа гарлаа. Дахин оролдоно уу."}
+ finally{E("ago").disabled=false}
+};
+</script>
+</body>
+</html>

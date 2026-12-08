@@ -5,13 +5,13 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#0B0A12",
-        plum: "#171126",
-        violet: { DEFAULT: "#8B5CF6", neon: "#A855F7" },
-        mist: "#E5E3EE",
+        ink: "#243B30",
+        plum: "#FFFFFF",
+        violet: { DEFAULT: "#58CC7D", neon: "#36B45E" },
+        mist: "#587064",
       },
       fontFamily: { display: ["var(--font-fredoka)", "var(--font-nunito)", "sans-serif"] },
-      boxShadow: { glow: "0 0 24px rgba(139,92,246,.45)" },
+      boxShadow: { glow: "0 4px 0 rgba(41,145,78,.28)" },
       borderRadius: { blob: "1.5rem" },
     },
   },

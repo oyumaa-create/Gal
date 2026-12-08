@@ -21,15 +21,15 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   const link = (active: boolean) =>
-    `rounded-full px-4 py-2 text-sm font-medium transition ${
-      active ? "bg-violet/25 text-white shadow-glow" : "text-mist/80 hover:bg-violet/15 hover:text-white"
+    `rounded-2xl px-4 py-2 text-sm font-bold transition ${
+      active ? "bg-[#E3F8EA] text-[#247A41]" : "text-ink hover:bg-[#F0FAF3]"
     }`;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-violet/20 bg-ink/85 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-[#DCECE1] bg-white/95 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3">
-        <Link href="/" className="flex items-center gap-2 text-xl font-bold text-white">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-violet to-violet-neon shadow-glow">
+        <Link href="/" className="flex items-center gap-2 text-xl font-extrabold text-ink">
+          <span className="grid h-9 w-9 place-items-center rounded-2xl border-b-4 border-[#29964F] bg-violet-neon text-white">
             <Calculator size={20} aria-hidden />
           </span>
           Formula Hub
@@ -62,7 +62,7 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <nav className="grid gap-1 border-t border-violet/20 bg-plum px-4 py-3 lg:hidden" aria-label="Mobile">
+        <nav className="grid gap-1 border-t border-[#DCECE1] bg-white px-4 py-3 lg:hidden" aria-label="Mobile">
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className={link(path === n.href)}>
               {t(n.key)}
