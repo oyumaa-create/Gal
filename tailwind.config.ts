@@ -5,12 +5,12 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#243B30",
-        plum: "#FFFFFF",
+        ink: "var(--theme-ink)",
+        plum: "var(--theme-surface)",
         violet: { DEFAULT: "#58CC7D", neon: "#36B45E" },
-        mist: "#587064",
+        mist: "var(--theme-muted)",
       },
-      fontFamily: { display: ["var(--font-fredoka)", "var(--font-nunito)", "sans-serif"] },
+      fontFamily: { display: ["var(--font-fredoka)", "var(--font-pangolin)", "sans-serif"] },
       boxShadow: { glow: "0 4px 0 rgba(41,145,78,.28)" },
       borderRadius: { blob: "1.5rem" },
     },

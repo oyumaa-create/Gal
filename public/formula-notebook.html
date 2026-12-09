@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Томьёоны дэвтэр · Математик 10</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Pangolin&display=swap">
 <style>
 :root{--bg:#f2f6fb;--grid:#d5e1f0;--ink:#13203b;--mute:#5a6a86;--acc:#2a56e8;--hl:#ffe066;--card:#ffffffcc;--line:#b9c9e0;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -12,9 +14,10 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 :root[data-theme="dark"]{--bg:#0e1830;--grid:#1a2a48;--ink:#e8eefb;--mute:#9bacca;--acc:#7da2ff;--hl:#b89a00;--card:#13213dcc;--line:#2c3f66}
 *{box-sizing:border-box}
 html{scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Onest,system-ui,"Segoe UI",Arial,sans-serif;
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Fredoka,Pangolin,system-ui,sans-serif;
 background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header .wrap{position:relative;z-index:1}
 header{padding:56px 0 28px;position:relative}
 h1{font-size:clamp(2.4rem,8vw,4.6rem);line-height:1;margin:0 0 14px;font-weight:800;letter-spacing:-.03em}
 h1 span{background:linear-gradient(transparent 58%,var(--hl) 58%);padding:0 .08em}
@@ -22,7 +25,7 @@ header p{max-width:52ch;color:var(--mute);margin:0 0 22px;font-size:1.05rem}
 .tools{display:flex;gap:10px;flex-wrap:wrap}
 input[type=search]{flex:1 1 240px;font:inherit;padding:12px 16px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink)}
 button{font:inherit;cursor:pointer;color:var(--ink)}
-#theme{border:2px solid var(--ink);background:var(--bg);border-radius:10px;padding:0 16px}
+
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--ink);padding-top:env(safe-area-inset-top,0px)}
 nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
@@ -33,40 +36,53 @@ main{padding:28px 0 64px}
 section{margin-bottom:40px}
 h2{font-size:1.6rem;margin:0 0 4px;font-weight:800;letter-spacing:-.02em}
 .sub{color:var(--mute);margin:0 0 14px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8px 24px;align-items:center;padding:16px 18px;background:var(--card);border-left:5px solid var(--acc);border-bottom:1px dashed var(--line);backdrop-filter:blur(2px)}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.5fr);gap:8px 24px;align-items:center;padding:16px 18px;background:var(--card);border-left:5px solid var(--acc);border-bottom:1px dashed var(--line);backdrop-filter:blur(2px)}
 .row:first-of-type{border-top:1px dashed var(--line)}
 .row b{font-weight:700}
 .row small{display:block;color:var(--mute);font-weight:400}
-.f{font:400 1.3rem/1.9 "STIX Two Text",Georgia,"Times New Roman",serif;overflow-x:auto;padding:2px 0}
+.f{font:400 1.3rem/1.9 Fredoka,Pangolin,system-ui,sans-serif;overflow-x:auto;padding:2px 0}
 .f i{font-style:italic}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .2em}
 .fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .25em}
 .rt{border-top:1px solid currentColor;padding:0 .12em}
-table{border-collapse:collapse;font:400 1.1rem "STIX Two Text",Georgia,serif;margin-top:6px}
+.radical{font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;font-size:1.08em;font-weight:400}
+table{border-collapse:collapse;font:400 1.1rem Fredoka,Pangolin,system-ui,sans-serif;margin-top:6px}
 td,th{border:1px solid var(--line);padding:4px 12px;text-align:center}
-th{background:var(--hl);color:#13203b;font-family:Onest,sans-serif;font-size:.9rem}
+th{background:var(--hl);color:#13203b;font-family:Fredoka,Pangolin,sans-serif;font-size:.9rem}
 .empty{padding:40px 0;text-align:center;color:var(--mute)}
 footer{border-top:2px solid var(--ink);padding:20px 0 32px;color:var(--mute);font-size:.9rem;background:var(--bg)}
 @media (max-width:680px){.row{grid-template-columns:1fr}header{padding-top:36px}}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-.row{grid-template-columns:auto minmax(0,1fr) minmax(0,1.5fr)}
+.formula-entry{grid-column:2/-1;min-width:0}
+.formula-summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:center;gap:8px;cursor:pointer;list-style:none}
+.formula-summary::-webkit-details-marker{display:none}
+.formula-summary::after{content:"＋ " attr(data-open-label);grid-column:1/-1;color:var(--mute);font-size:.85rem}
+.formula-details[open] .formula-summary::after{content:"− " attr(data-close-label)}
+.formula-info{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+.formula-body{margin-top:12px;border-top:1px dashed var(--line);padding:10px 12px 2px;background:var(--bg);border-radius:12px}
+.formula-body p{margin:5px 0;line-height:1.6}
 .star{border:0;background:none;font-size:1.6rem;line-height:1;color:var(--line);padding:0 4px}
 .star[aria-pressed=true]{color:#f5b800}
 #prt{border:2px solid var(--ink);background:var(--bg);border-radius:10px;padding:0 16px}
 .stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-.stats a{color:var(--ink);text-decoration:none;border:2px solid var(--ink);border-radius:999px;padding:4px 16px;font-weight:500;font-size:.92rem;background:var(--bg)}
-.stats a:hover{background:var(--hl);color:#13203b}
-.gr{position:absolute;right:24px;top:40px;width:230px;color:var(--ink)}
+.stats button{font:inherit;color:var(--ink);cursor:pointer;border:2px solid var(--ink);border-radius:999px;padding:4px 16px;font-weight:500;font-size:.92rem;background:var(--bg)}
+.stats button:hover{background:var(--hl);color:#13203b}
+.stats button[aria-selected=true]{border-color:var(--acc);font-weight:700}
+.math-bg{position:absolute;z-index:0;top:42px;right:max(42px,calc((100vw - 1040px)/2 + 42px));width:380px;height:110px;color:var(--ink);opacity:.72;transform:rotate(-3deg);pointer-events:none;user-select:none}
+.math-bg .math-equation{position:absolute;top:19px;right:0;white-space:nowrap;font:400 clamp(1.6rem,2.7vw,2.2rem)/1 Pangolin,Fredoka,system-ui,sans-serif;letter-spacing:.025em}
+.right-triangle{position:absolute;left:8px;top:0;width:118px;height:92px;overflow:visible}
+.right-triangle path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.right-triangle text{fill:currentColor;font:italic 16px Pangolin,Fredoka,sans-serif}
 .ex{margin-top:12px;border:2px dashed var(--line);padding:10px 16px;background:var(--card)}
 .ex summary{cursor:pointer;font-weight:700}
-.ex p{margin:8px 0 2px;font:400 1.15rem/1.7 "STIX Two Text",Georgia,serif}
+.ex p{margin:8px 0 2px;font:400 1.15rem/1.7 Fredoka,Pangolin,system-ui,sans-serif}
 .extra section{margin-top:12px}
 .solver{display:flex;gap:14px;flex-wrap:wrap;align-items:end;padding:18px;background:var(--card);border:2px solid var(--ink)}
-.solver label{display:grid;gap:4px;font:italic 1.2rem "STIX Two Text",Georgia,serif}
-.solver input{width:96px;font:400 1rem Onest,sans-serif;padding:8px 10px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}
+.solver label{display:grid;gap:4px;font:italic 1.2rem Fredoka,Pangolin,sans-serif}
+.solver input{width:96px;font:400 1rem Fredoka,Pangolin,sans-serif;padding:8px 10px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}
 .solver button,.opt{border:2px solid var(--ink);background:var(--bg);border-radius:10px;padding:9px 18px;font-weight:700}
 .solver button:hover,.opt:hover{background:var(--hl);color:#13203b}
-.res{padding:12px 18px;border:2px dashed var(--line);margin-top:12px;font:400 1.15rem/1.6 "STIX Two Text",Georgia,serif;background:var(--card)}
+.res{padding:12px 18px;border:2px dashed var(--line);margin-top:12px;font:400 1.15rem/1.6 Fredoka,Pangolin,system-ui,sans-serif;background:var(--card)}
 .res p{margin:6px 0}
 .qq{padding:14px 18px;background:var(--card);border-left:5px solid var(--hl);margin-bottom:10px}
 .qq p{margin:0 0 8px}
@@ -78,19 +94,20 @@ footer{border-top:2px solid var(--ink);padding:20px 0 32px;color:var(--mute);fon
 .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .mem{padding:14px 16px;border:2px solid var(--ink);background:var(--card)}
 .mem small{display:block;color:var(--mute)}
-@media (max-width:680px){.row{grid-template-columns:auto 1fr}.row .f{grid-column:1/-1}.gr{display:none}}
-@media print{nav,.tools,.stats,.extra,.star,.gr,footer{display:none!important}body{background:#fff;color:#000}}
+@media (max-width:1100px){.math-bg{display:none}}
+@media (max-width:680px){.row{grid-template-columns:auto 1fr}.formula-entry{grid-column:2}.formula-summary{grid-template-columns:1fr}}
+@media print{nav,.tools,.stats,.extra,.star,.math-bg,footer{display:none!important}body{background:#fff;color:#000}}
 [hidden]{display:none!important}
-#gr button{min-width:44px;padding:6px 0;text-align:center;border-radius:8px;border-color:var(--line)}
+#gr button{min-width:44px;padding:8px 16px;text-align:center;white-space:nowrap;border-radius:8px;border-color:var(--line)}
 #gr button[aria-pressed=true],#sj button[aria-pressed=true]{border-color:var(--ink)}
-#gr{padding-bottom:0}
+#gr{gap:10px;padding-bottom:0}
 h3{margin:20px 0 6px;font-size:1.05rem;color:var(--mute);font-weight:700}
 .bd{display:inline-block;font-size:.78rem;background:var(--hl);color:#13203b;border-radius:6px;padding:0 8px;margin-top:2px}
 .ai{padding:18px;border:2px solid var(--ink);background:var(--card);display:grid;gap:12px}
 .ai textarea{width:100%;min-height:90px;font:inherit;padding:12px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
 .ai .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .ai img{max-height:160px;max-width:100%;border:2px solid var(--line);border-radius:8px}
-#aout{white-space:pre-wrap;font:400 1.05rem/1.7 Onest,sans-serif;padding:14px;border:2px dashed var(--line);min-height:56px}
+#aout{white-space:pre-wrap;font:400 1.05rem/1.7 Fredoka,Pangolin,system-ui,sans-serif;padding:14px;border:2px dashed var(--line);min-height:56px}
 label.opt{cursor:pointer}
 .ai input[type=text],.ai select{font:inherit;padding:9px 12px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink)}
 #lbl{margin:0;padding-left:1.6em}#lbl li{padding:5px 8px;border-bottom:1px dashed var(--line)}#lbl li.me{font-weight:800;background:var(--hl);color:#13203b}
@@ -102,59 +119,89 @@ body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gr
 header{padding-top:44px}
 nav{background:var(--bg);border-bottom:2px solid var(--line);box-shadow:0 4px 0 rgba(36,59,48,.04);backdrop-filter:blur(10px)}
 nav button[aria-pressed=true]{background:var(--acc);border-color:#3caf65;color:#fff;font-weight:800}
-input[type=search],#theme,#prt,.solver input,.solver button,.opt,.ai textarea,.ai input[type=text],.ai select{border-color:var(--line);border-radius:14px}
+input[type=search],#prt,.solver input,.solver button,.opt,.ai textarea,.ai input[type=text],.ai select{border-color:var(--line);border-radius:14px}
 input[type=search],.solver input,.ai textarea,.ai input[type=text],.ai select{background:var(--card)}
-#theme,#prt,.solver button,.opt{background:var(--card);font-weight:700}
-#theme:hover,#prt:hover,.solver button:hover,.opt:hover{background:#e3f8ea;color:#247a41;border-color:var(--acc)}
+#prt,.solver button,.opt{background:var(--card);font-weight:700}
+#prt:hover,.solver button:hover,.opt:hover{background:#e3f8ea;color:#247a41;border-color:var(--acc)}
 .row{margin:10px 0;border:2px solid var(--line);border-left:6px solid var(--acc);border-radius:16px;background:var(--card);box-shadow:0 3px 0 rgba(36,59,48,.05)}
 .row:first-of-type{border-top:2px solid var(--line)}
 .ai,.solver,.mem,.ex{border-color:var(--line);border-radius:20px;box-shadow:0 3px 0 rgba(36,59,48,.05)}
 .ai{border-width:2px}
 .res,.qq,#aout{border-radius:14px}
-.stats a{border-color:var(--line);border-width:2px;background:var(--card);font-weight:700}
-.stats a:hover{background:var(--hl);color:#243b30}
+.stats button{border-color:var(--line);border-width:2px;background:var(--card);font-weight:700}
+.stats button:hover{background:var(--hl);color:#243b30}
+body.feature-view header{padding:10px 0 0}
+body.feature-view header h1,body.feature-view header p,body.feature-view .tools,body.feature-view .math-bg,body.feature-view nav{display:none}
+body.feature-view .stats{margin-top:0}
+body.feature-view main{padding:12px 0}
+body.feature-view main section{margin-bottom:0}
+body.feature-view footer{display:none}
 .bd{background:var(--hl);color:#574512;border-radius:999px;font-weight:700}
+.bd.difficulty.easy{background:#e3f8ea;color:#247a41}
+.bd.difficulty.medium{background:#fff3c4;color:#795a16}
+.bd.difficulty.hard{background:#ffe5e2;color:#a4433a}
 .star[aria-pressed=true]{color:#e2a900}
 </style>
 </head>
 <body>
 <header><div class="wrap">
 <h1>Томьёоны <span>дэвтэр</span></h1>
-<p>1–12-р ангийн математик болон хэмжих нэгжийн томьёонууд нэг дор. Ангиа, хичээлээ сонгох эсвэл хайлт хийгээрэй.</p>
+<p>Ангиа бүлэг, түвшин, хичээлээр шүүж эсвэл томьёогоо хайгаарай.</p>
 <div class="tools">
 <input type="search" id="q" placeholder="Томьёо хайх. Жишээ нь: кг, Пифагор, Ом" aria-label="Томьёо хайх">
-<button id="theme" aria-label="Харагдах байдлыг солих">Харанхуй / Гэрэл</button><button id="prt">Хэвлэх</button>
-</div><div class="stats"><a href="#me">Өрсөлдөөн</a><a href="#ai">AI туслах</a><a href="#solver">Квадрат тэгшитгэл бодогч</a><a href="#quiz">Өөрийгөө шалгах</a><a href="#team">Манай баг</a></div></div><svg class="gr" viewBox="0 0 200 160" aria-hidden="true"><path d="M0 80H200M100 0V160" stroke="currentColor" stroke-width="1.5" opacity=".45"/><path d="M40 6Q100 234 160 6" fill="none" stroke="var(--acc)" stroke-width="4" stroke-linecap="round"/></svg></header>
-<nav aria-label="Анги ба хичээл"><div class="wrap" id="gr"></div><div class="wrap" id="sj"></div></nav>
-<main><div class="wrap" id="out" aria-live="polite"></div><div class="wrap extra">
-<section id="me"><h2>Профайл ба өрсөлдөөн</h2><p class="sub">Шалгалт бодож оноо цуглуулаарай. Хүсвэл эрэмбийн хүснэгтэд оролцоорой, оролцохгүй байж болно.</p>
+<button id="prt">Хэвлэх</button>
+</div><div class="stats" role="tablist" aria-label="Хэсэг сонгох"><button id="tab-formulas" type="button" role="tab" data-view="formulas" aria-selected="true">Томьёо</button><button id="tab-me" type="button" role="tab" data-view="me" aria-selected="false">Өрсөлдөөн</button><button id="tab-ai" type="button" role="tab" data-view="ai" aria-selected="false">AI туслах</button><button id="tab-solver" type="button" role="tab" data-view="solver" aria-selected="false">Квадрат тэгшитгэл бодогч</button><button id="tab-quiz" type="button" role="tab" data-view="quiz" aria-selected="false">Өөрийгөө шалгах</button><button id="tab-team" type="button" role="tab" data-view="team" aria-selected="false">Манай баг</button></div></div><div class="math-bg" aria-hidden="true"><svg class="right-triangle" viewBox="0 0 128 96"><path d="M18 10 L18 76 L110 76 Z M18 61 L33 61 L33 76"/><text x="7" y="46">b</text><text x="62" y="94">a</text><text x="68" y="36">c</text></svg><span class="math-equation">a<sup>2</sup> + b<sup>2</sup> = c<sup>2</sup></span></div></header>
+<nav aria-label="Анги, түвшин ба хичээл"><div class="wrap" id="gr"></div><div class="wrap" id="grades"></div><div class="wrap" id="lv"></div><div class="wrap" id="sj"></div></nav>
+<main><div class="wrap" id="out" role="tabpanel" aria-labelledby="tab-formulas" tabindex="0" aria-live="polite"></div><div class="wrap extra">
+<section id="me" role="tabpanel" aria-labelledby="tab-me" tabindex="0"><h2>Профайл ба өрсөлдөөн</h2><p class="sub">Шалгалт бодож оноо цуглуулаарай. Хүсвэл эрэмбийн хүснэгтэд оролцоорой, оролцохгүй байж болно.</p>
 <div class="ai"><div class="bar"><b class="big">Оноо: <span id="pts">0</span></b><span class="bd">Түвшин <span id="lvl">1</span></span></div>
 <p id="acc" class="why"></p>
 <div class="bar"><input id="nick" type="text" maxlength="20" placeholder="Нэр эсвэл хоч" aria-label="Нэр эсвэл хоч"><label><input type="checkbox" id="pub"> Эрэмбийн хүснэгтэд оролцох</label><button id="nsave" class="opt">Хадгалах</button></div>
 <div id="lb" hidden><h3>Эрэмбийн хүснэгт · шилдэг 10</h3><ol id="lbl"></ol></div></div></section>
-<section id="ai"><h2>AI туслах</h2><p class="sub">Бодлогоо бичих эсвэл зургийг нь оруулаад асуугаарай. Дээрээс анги, хичээлээ сонгосон бол түүнд тааруулж хариулна.</p>
+<section id="ai" role="tabpanel" aria-labelledby="tab-ai" tabindex="0"><h2>AI туслах</h2><p class="sub">Бодлогоо бичих эсвэл зургийг нь оруулаад асуугаарай. Дээрээс анги, хичээлээ сонгосон бол түүнд тааруулж хариулна.</p>
 <div class="ai"><div class="bar"><button class="opt" data-p="Энэ бодлогыг алхам алхмаар бодож өг.">Алхам алхмаар бод</button><button class="opt" data-p="Зөвхөн зөвлөмж өг, хариуг нь бүү хэл.">Зөвхөн зөвлөмж</button><button class="opt" data-p="Ашиглах томьёог нэрлээд тайлбарла.">Томьёо тайлбарла</button></div>
 <textarea id="aq" placeholder="Асуултаа энд бичнэ үү"></textarea>
 <div class="bar"><label class="opt">Зураг оруулах<input id="af" type="file" accept="image/*" hidden></label><button id="ago" class="opt">Асуух</button><button id="aclr" class="opt" hidden>Зургийг арилгах</button></div>
 <img id="apv" alt="Оруулсан зураг" hidden><div id="aout" aria-live="polite">Хариулт энд гарна.</div></div></section>
-<section id="solver"><h2>Квадрат тэгшитгэл бодогч</h2><p class="sub"><i>ax</i>² + <i>bx</i> + <i>c</i> = 0 тэгшитгэлийн коэффициентүүдийг оруулахад дискриминант, шийдийг бодож өгнө.</p>
+<section id="solver" role="tabpanel" aria-labelledby="tab-solver" tabindex="0"><h2>Квадрат тэгшитгэл бодогч</h2><p class="sub"><i>ax</i>² + <i>bx</i> + <i>c</i> = 0 тэгшитгэлийн коэффициентүүдийг оруулахад дискриминант, шийдийг бодож өгнө.</p>
 <div class="solver"><label>a<input id="sa" type="number" value="1" step="any"></label><label>b<input id="sb" type="number" value="-5" step="any"></label><label>c<input id="sc" type="number" value="6" step="any"></label><button id="go">Бодох</button></div><div class="res" id="sres"></div></section>
-<section id="quiz"><h2>Өөрийгөө шалгах</h2><p class="sub">Зөв хариулт бүр +10 оноо. Асуултууд дээрээс сонгосон ангид тааруулагдана.</p><div id="qz"></div></section>
+<section id="quiz" role="tabpanel" aria-labelledby="tab-quiz" tabindex="0"><h2>Өөрийгөө шалгах</h2><p class="sub">Зөв хариулт бүр +10 оноо. Асуултууд дээрээс сонгосон ангид тааруулагдана.</p><div id="qz"></div></section>
 <section id="fb"><h2>Санал хүсэлт</h2><p class="sub">Дутуу томьёо, алдаа, шинэ санаагаа бичээрэй. Бид уншиж засна.</p>
 <div class="ai"><div class="bar"><select id="fbt" aria-label="Төрөл"><option>Дутуу томьёо</option><option>Алдаа</option><option>Санал</option></select></div>
 <textarea id="fbm" placeholder="Юу засах, нэмэх вэ?" maxlength="1000"></textarea>
 <div class="bar"><button id="fbs" class="opt">Илгээх</button><span id="fbr" class="why"></span></div><div id="fbl" hidden></div></div></section>
-<section id="team"><h2>Манай баг</h2><p class="sub">Энэ сайтыг хамтдаа бүтээсэн гишүүд.</p><div class="team" id="tm"></div></section>
+<section id="team" role="tabpanel" aria-labelledby="tab-team" tabindex="0"><h2>Манай баг</h2><p class="sub">Энэ сайтыг хамтдаа бүтээсэн гишүүд.</p><div class="team" id="tm"></div></section>
 </div></main>
 <footer><div class="wrap">Математикийн багийн төсөл · Жил хагасын дүнгийн ажил</div></footer>
+<script src="/formula-translations-en.js"></script>
+<script src="/formula-details.js"></script>
 <script>
 const E=id=>document.getElementById(id),out=E("out"),q=E("q");
+const FORMULA_DETAILS=window.FORMULA_DETAILS;
+const EN=window.FORMULA_TRANSLATIONS_EN;
+const applyTheme=theme=>{document.documentElement.dataset.theme=theme};
+applyTheme(localStorage.getItem("formula-theme")==="dark"?"dark":"light");
+let LANG=localStorage.getItem("fh-lang")==="en"?"en":"mn";
+document.documentElement.lang=LANG;
+window.addEventListener("message",event=>{
+ const message=event.data;
+ if(event.origin!==window.location.origin||event.source!==window.parent||!message)return;
+ if(message.type==="formula-theme"&&(message.theme==="light"||message.theme==="dark"))applyTheme(message.theme);
+ if(message.type==="formula-language"&&(message.lang==="mn"||message.lang==="en"))setLanguage(message.lang);
+});
 const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
 const fm=s=>s.replace(/\^\{([^}]*)\}|\^(−?\d+|[a-zA-Zα-ω])/g,(_,a,b)=>`<sup>${a||b}</sup>`)
 .replace(/_\{([^}]*)\}|_(\d+|[a-zA-Zα-ω])/g,(_,a,b)=>`<sub>${a||b}</sub>`)
-.replace(/√\[([^\]]*)\]/g,(_,x)=>`√<span class="rt">${x}</span>`)
+.replace(/√\[([^\]]*)\]/g,(_,x)=>`<span class="radical">√</span><span class="rt">${x}</span>`)
 .replace(/\{([^{}|]*)\|([^{}]*)\}/g,(_,a,b)=>f(a,b));
 const S={M:"Математик",U:"Хэмжих нэгж"};
+const GRADE_GROUPS={
+ all:{name:"Бүх анги",first:1,last:12},
+ primary:{name:"Бага анги",first:1,last:5},
+ middle:{name:"Дунд анги",first:6,last:9},
+ upper:{name:"Ахлах анги",first:10,last:12}
+};
+const DIFFICULTIES={easy:"Easy",medium:"Medium",hard:"Hard"};
 const DATA=`
 1-4~M~Үйлдэл~Нэмэх, үржих солих~a + b = b + a, a · b = b · a
 1-4~M~Үйлдэл~Нэмэх ба хасахын холбоо~a + b − b = a
@@ -366,26 +413,120 @@ const DATA=`
 5-9~U~Өнцөг~Өнцгийн нэгж~1° = 60′ = 3600″, 1 тойрог = 360° = 2π рад
 1-6~U~Тоо~Том тоо~1 мянга = 10^3, 1 сая = 10^6, 1 тэрбум = 10^9
 1-3~U~Урт~Дециметр~1 дм = 10 см, 1 м = 10 дм
-`.trim().split("\n").map((l,k)=>{const [g,s,t,n,x]=l.split("~"),[a,b]=g.split("-").map(Number);return{a,b:b||a,s,t,n,x:fm(x),k}});
+`.trim().split("\n").map((l,k)=>{const [g,s,t,n,x]=l.split("~"),[a,b]=g.split("-").map(Number);return{a,b:b||a,s,t,n,x:fm(x),k,difficulty:a<=5?"easy":a<=9?"medium":"hard",explanation:FORMULA_DETAILS.explanations[t],example:FORMULA_DETAILS.examples[k]}});
+if(DATA.some(d=>!d.explanation||!d.example))throw new Error("A formula is missing its explanation or verified example.");
+if(DATA.some(d=>!EN.titles[d.n]||!EN.topics[d.t]||!EN.explanations[d.t]||!EN.examples[d.k]))throw new Error("A formula is missing its English translation.");
 (()=>{const so=Object.keys(S),tm={},tf={};DATA.forEach(d=>{const t=d.s+d.t;tm[t]=Math.min(tm[t]??99,d.a);tf[t]??=d.k});DATA.sort((x,y)=>so.indexOf(x.s)-so.indexOf(y.s)||tm[x.s+x.t]-tm[y.s+y.t]||tf[x.s+x.t]-tf[y.s+y.t]||x.k-y.k)})();
-let G="all",SJ="all",FAV=new Set();
+const DATA_BY_KEY=[];DATA.forEach(d=>{DATA_BY_KEY[d.k]=d});
+let GG="all",G="all",DIF="all",SJ="all",FAV=new Set();
 try{FAV=new Set(JSON.parse(localStorage.getItem("fav2")||"[]"))}catch(e){}
-function chip(el,v,t,set){const b=document.createElement("button");b.textContent=t;b.dataset.v=v;b.onclick=()=>{set(v);render()};el.appendChild(b)}
-chip(E("gr"),"all","Бүх анги",v=>G=v);for(let i=1;i<=12;i++)chip(E("gr"),i,i,v=>G=+v);
-chip(E("sj"),"all","Бүх хичээл",v=>SJ=v);Object.keys(S).forEach(k=>chip(E("sj"),k,S[k],v=>SJ=v));chip(E("sj"),"fav","★ Хадгалсан",v=>SJ=v);
+function chip(el,v,t,set){const b=document.createElement("button");b.textContent=t;b.dataset.v=v;b.onclick=()=>{set(v);render();if(el.id==="gr"||el.id==="grades")quiz()};el.appendChild(b)}
+function paintGrades(){const el=E("grades"),range=GRADE_GROUPS[GG];el.innerHTML="";
+ for(let i=range.first;i<=range.last;i++)chip(el,i,i,v=>G=+v)}
+const tx=mn=>LANG==="en"?(EN.interface[mn]||mn):mn;
+const subjectName=key=>LANG==="en"?EN.subjects[key]:S[key];
+const topicName=name=>LANG==="en"?EN.topics[name]:name;
+const formulaName=name=>LANG==="en"?EN.titles[name]:name;
+const formulaGrade=d=>LANG==="en"?(d.a===d.b?`Grade ${d.a}`:`Grades ${d.a}–${d.b}`):(d.a===d.b?`${d.a}-р анги`:`${d.a}–${d.b}-р анги`);
+function summaryText(count){
+ const range=GRADE_GROUPS[GG],gradeLabel=G==="all"?(GG==="all"?(LANG==="en"?"Grades 1–12":"1–12-р анги"):tx(range.name)):(LANG==="en"?`Grade ${G}`:`${G}-р анги`);
+ return `${gradeLabel} · ${DIF==="all"?tx("Бүх түвшин"):DIFFICULTIES[DIF]} · ${SJ==="all"?tx("Бүх хичээл"):SJ==="fav"?tx("★ Хадгалсан"):subjectName(SJ)} · ${count} ${tx("томьёо")}`;
+}
+function buildFilters(){
+ E("gr").innerHTML="";E("lv").innerHTML="";E("sj").innerHTML="";
+ Object.entries(GRADE_GROUPS).forEach(([v,group])=>chip(E("gr"),v,tx(group.name),next=>{GG=next;G="all";paintGrades()}));
+ paintGrades();
+ chip(E("lv"),"all",tx("Бүх түвшин"),v=>DIF=v);
+ Object.entries(DIFFICULTIES).forEach(([k,label])=>chip(E("lv"),k,label,v=>DIF=v));
+ chip(E("sj"),"all",tx("Бүх хичээл"),v=>SJ=v);
+ Object.keys(S).forEach(k=>chip(E("sj"),k,subjectName(k),v=>SJ=v));
+ chip(E("sj"),"fav",tx("★ Хадгалсан"),v=>SJ=v);
+}
+function localizeFilters(){
+ [...E("gr").children].forEach(b=>{b.textContent=tx(GRADE_GROUPS[b.dataset.v].name)});
+ [...E("lv").children].forEach(b=>{b.textContent=b.dataset.v==="all"?tx("Бүх түвшин"):DIFFICULTIES[b.dataset.v]});
+ [...E("sj").children].forEach(b=>{b.textContent=b.dataset.v==="all"?tx("Бүх хичээл"):b.dataset.v==="fav"?tx("★ Хадгалсан"):subjectName(b.dataset.v)});
+}
+function localizeHeader(){
+ document.title=LANG==="en"?"Formula Notebook · Mathematics":"Томьёоны дэвтэр · Математик 10";
+ const heading=document.querySelector("header h1");
+ heading.innerHTML=LANG==="en"?"Formula <span>notebook</span>":"Томьёоны <span>дэвтэр</span>";
+ const formulaTab=document.querySelector('button[data-view="formulas"]');
+ formulaTab.textContent=LANG==="en"?"Formulas":"Томьёо";
+ document.querySelector("header p").textContent=LANG==="en"?"Filter formulas by grade band, difficulty, and subject, or search by name.":"Ангиа бүлэг, түвшин, хичээлээр шүүж эсвэл томьёогоо хайгаарай.";
+ q.placeholder=LANG==="en"?"Search formulas, e.g. kg, Pythagorean theorem, Ohm":"Томьёо хайх. Жишээ нь: кг, Пифагор, Ом";
+ q.setAttribute("aria-label",LANG==="en"?"Search formulas":"Томьёо хайх");
+ E("prt").textContent=tx("Хэвлэх");
+ for(const [selector,mn,en] of [
+  ['button[data-view="me"]',"Өрсөлдөөн","Leaderboard"],['button[data-view="ai"]',"AI туслах","AI assistant"],
+  ['button[data-view="solver"]',"Квадрат тэгшитгэл бодогч","Quadratic solver"],
+  ['button[data-view="quiz"]',"Өөрийгөө шалгах","Quiz"],['button[data-view="team"]',"Манай баг","Our team"]
+ ])document.querySelector(selector).textContent=LANG==="en"?en:mn;
+ document.querySelector('[role="tablist"]').setAttribute("aria-label",LANG==="en"?"Choose a section":"Хэсэг сонгох");
+ document.querySelector("nav[aria-label]").setAttribute("aria-label",LANG==="en"?"Grade, difficulty, and subject filters":"Анги, түвшин ба хичээл");
+}
+function localizeRenderedFormulas(){
+ const resultSummary=out.querySelector(".result-summary");
+ if(resultSummary)resultSummary.textContent=summaryText(out.querySelectorAll(".row").length);
+ out.querySelectorAll("[data-subject]").forEach(heading=>{heading.textContent=subjectName(heading.dataset.subject)});
+ out.querySelectorAll("[data-topic]").forEach(heading=>{heading.textContent=topicName(heading.dataset.topic)});
+ out.querySelectorAll(".row").forEach(row=>{
+  const d=DATA_BY_KEY[Number(row.dataset.k)],name=formulaName(d.n),summary=row.querySelector(".formula-summary");
+  row.querySelector(".formula-name").textContent=name;
+  row.querySelector(".grade-label").textContent=formulaGrade(d);
+  summary.dataset.openLabel=tx("Тайлбар ба жишээ");
+  summary.dataset.closeLabel=tx("Хураах");
+  row.querySelector(".explanation-label").textContent=tx("Тайлбар:");
+  row.querySelector(".formula-explanation").textContent=`${name} — ${LANG==="en"?EN.explanations[d.t]:d.explanation}`;
+  row.querySelector(".example-label").textContent=tx("Жишээ ба шалгалт:");
+  row.querySelector(".formula-example").innerHTML=LANG==="en"?EN.examples[d.k]:d.example;
+  row.querySelector(".star").setAttribute("aria-label",tx("Хадгалах"));
+ });
+ const empty=out.querySelector(".empty");
+ if(empty)empty.textContent=tx(SJ==="fav"&&!q.value.trim()?"Хадгалсан томьёо алга. Мөр бүрийн ★ дээр дарж хадгална уу.":"Томьёо олдсонгүй. Анги, хичээлээ солих эсвэл өөр үгээр хайгаад үзээрэй.");
+}
+function showView(view){
+ const formulaView=view==="formulas";
+ out.hidden=!formulaView;
+ document.querySelector(".extra").hidden=formulaView;
+ document.querySelectorAll(".extra > section").forEach(section=>{section.hidden=section.id!==view});
+ document.body.classList.toggle("feature-view",!formulaView);
+ document.querySelectorAll(".stats [role=tab]").forEach(tab=>{
+  tab.setAttribute("aria-selected",String(tab.dataset.view===view));
+  tab.tabIndex=tab.dataset.view===view?0:-1;
+ });
+}
+document.querySelector(".stats").addEventListener("click",event=>{
+ const tab=event.target.closest("[data-view]");
+ if(tab)showView(tab.dataset.view);
+});
+document.querySelector(".stats").addEventListener("keydown",event=>{
+ const tabs=[...document.querySelectorAll(".stats [role=tab]")],index=tabs.indexOf(event.target);
+ if(index<0)return;
+ let next=index;
+ if(event.key==="ArrowRight")next=(index+1)%tabs.length;
+ else if(event.key==="ArrowLeft")next=(index+tabs.length-1)%tabs.length;
+ else if(event.key==="Home")next=0;
+ else if(event.key==="End")next=tabs.length-1;
+ else return;
+ event.preventDefault();tabs[next].focus();showView(tabs[next].dataset.view);
+});
 out.onclick=e=>{const b=e.target.closest(".star");if(!b)return;const k=+b.dataset.k;FAV.has(k)?FAV.delete(k):FAV.add(k);try{localStorage.setItem("fav2",JSON.stringify([...FAV]))}catch(x){}if(SJ==="fav")render();else b.setAttribute("aria-pressed",FAV.has(k))};
 function render(){
  const s=q.value.trim().toLowerCase();
- for(const [id,cur] of [["gr",G],["sj",SJ]])[...E(id).children].forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v==cur)));
- const L=DATA.filter(d=>(G==="all"||(d.a<=G&&G<=d.b))&&(SJ==="all"||(SJ==="fav"?FAV.has(d.k):d.s===SJ))&&(!s||(S[d.s]+" "+d.t+" "+d.n+" "+d.x.replace(/<[^>]+>/g,"")).toLowerCase().includes(s)));
- let h=`<p class="sub">${G==="all"?"1–12-р анги":G+"-р анги"} · ${SJ==="all"?"бүх хичээл":SJ==="fav"?"хадгалсан":S[SJ]} · ${L.length} томьёо</p>`,ps="",pt="";
- L.forEach(d=>{if(d.s!==ps){h+=`<h2>${S[d.s]}</h2>`;ps=d.s;pt=""}
-  if(d.t!==pt){h+=`<h3>${d.t}</h3>`;pt=d.t}
-  h+=`<div class="row"><button class="star" data-k="${d.k}" aria-pressed="${FAV.has(d.k)}" aria-label="Хадгалах">★</button><div><b>${d.n}</b><span class="bd">${d.a===d.b?d.a:d.a+"–"+d.b}-р анги</span></div><div class="f">${d.x}</div></div>`});
- out.innerHTML=L.length?h:`<div class="empty">${SJ==="fav"&&!s?"Хадгалсан томьёо алга. Мөр бүрийн ★ дээр дарж хадгална уу.":"Томьёо олдсонгүй. Анги, хичээлээ солих эсвэл өөр үгээр хайгаад үзээрэй."}</div>`;
+ const range=GRADE_GROUPS[GG];
+ for(const [id,cur] of [["gr",GG],["grades",G],["lv",DIF],["sj",SJ]])[...E(id).children].forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v==cur)));
+ const L=DATA.filter(d=>(G==="all"?(d.a<=range.last&&d.b>=range.first):(d.a<=G&&G<=d.b))&&(DIF==="all"||d.difficulty===DIF)&&(SJ==="all"||(SJ==="fav"?FAV.has(d.k):d.s===SJ))&&(!s||(subjectName(d.s)+" "+topicName(d.t)+" "+formulaName(d.n)+" "+d.x.replace(/<[^>]+>/g,"")).toLowerCase().includes(s)));
+ let h=`<p class="sub result-summary">${summaryText(L.length)}</p>`,ps="",pt="";
+ L.forEach(d=>{if(d.s!==ps){h+=`<h2 data-subject="${d.s}">${subjectName(d.s)}</h2>`;ps=d.s;pt=""}
+  if(d.t!==pt){h+=`<h3 data-topic="${d.t}">${topicName(d.t)}</h3>`;pt=d.t}
+  const name=formulaName(d.n),explanation=LANG==="en"?EN.explanations[d.t]:d.explanation,example=LANG==="en"?EN.examples[d.k]:d.example;
+  h+=`<div class="row" data-k="${d.k}"><button class="star" data-k="${d.k}" aria-pressed="${FAV.has(d.k)}" aria-label="${tx("Хадгалах")}">★</button><div class="formula-entry"><details class="ex formula-details"><summary class="formula-summary" data-open-label="${tx("Тайлбар ба жишээ")}" data-close-label="${tx("Хураах")}"><span class="formula-info"><b class="formula-name">${name}</b><span class="bd grade-label">${formulaGrade(d)}</span><span class="bd difficulty ${d.difficulty}">${DIFFICULTIES[d.difficulty]}</span></span><span class="f">${d.x}</span></summary><div class="formula-body"><p><b class="explanation-label">${tx("Тайлбар:")}</b> <span class="formula-explanation">${name} — ${explanation}</span></p><p><b class="example-label">${tx("Жишээ ба шалгалт:")}</b> <span class="formula-example">${example}</span></p></div></details></div></div>`});
+ out.innerHTML=L.length?h:`<div class="empty">${SJ==="fav"&&!s?tx("Хадгалсан томьёо алга. Мөр бүрийн ★ дээр дарж хадгална уу."):tx("Томьёо олдсонгүй. Анги, хичээлээ солих эсвэл өөр үгээр хайгаад үзээрэй.")}</div>`;
 }
+function setLanguage(lang){if(lang===LANG)return;LANG=lang;document.documentElement.lang=lang;localizeHeader();localizeFilters();localizeRenderedFormulas()}
+localizeHeader();buildFilters();showView("formulas");
 q.oninput=render;
-document.getElementById("theme").onclick=()=>{const h=document.documentElement,d=h.dataset.theme?h.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;h.dataset.theme=d?"light":"dark"};
 render();
 const $=id=>document.getElementById(id),num=v=>+(+v).toFixed(4);
 $("prt").onclick=()=>window.print();
@@ -432,7 +573,7 @@ const BANK=`1~1 кг = ? гр~100|1000|10|10000~1~1 кг = 1000 гр.
 12~i^2 = ?~1|−1|i|0~1~Хийсвэр нэгжийн тодорхойлолт.
 12~∫_0^1 x dx = ?~0|1/2|1|2~1~[x^2/2] нь 0-оос 1 хүртэл = 1/2.`.trim().split("\n").map(l=>{const [g,q,o,i,e]=l.split("~");return{g:+g,q:fm(q),o:o.split("|").map(fm),i:+i,e:fm(e)}});
 let QR=[],sc=0,ans=0;
-function quiz(){const pool=BANK.filter(z=>G==="all"||z.g<=G);QR=pool.sort(()=>Math.random()-.5).slice(0,8);sc=0;ans=0;
+function quiz(){const range=GRADE_GROUPS[GG],pool=BANK.filter(z=>G==="all"?(z.g>=range.first&&z.g<=range.last):(GG==="all"?z.g<=G:z.g>=range.first&&z.g<=G));QR=pool.sort(()=>Math.random()-.5).slice(0,8);sc=0;ans=0;
  $("qz").innerHTML=QR.map((z,i)=>`<div class="qq"><p><b>${i+1}.</b> ${z.q}</p>`+z.o.map((o,j)=>`<button class="opt" data-i="${i}" data-j="${j}">${o}</button>`).join("")+`<p class="why" hidden>${z.e}</p></div>`).join("")+`<p class="score" id="score">Зөв хариулсан: 0 / ${QR.length}</p><button id="again" class="opt">Шинэ асуулт авах</button>`}
 $("qz").onclick=e=>{const b=e.target.closest(".opt");if(!b)return;if(b.id==="again")return quiz();const g=b.parentNode;if(g.dataset.d)return;g.dataset.d=1;
  const j=+b.dataset.j,z=QR[+b.dataset.i];b.classList.add(j===z.i?"ok":"no");g.querySelectorAll(".opt")[z.i].classList.add("ok");g.querySelector(".why").hidden=false;ans++;
@@ -473,8 +614,9 @@ E("ago").onclick=async()=>{
   const sm=await window.claude?.use("sample");
   if(!sm){o.textContent="AI туслах энэ харагдацад ажиллахгүй байна. Claude дотроос нээж үзнэ үү.";return}
   if(img&&!(await sm.limits()).images){o.textContent="Зураг оруулах боломж энд идэвхгүй байна. Бодлогоо бичиж асууна уу.";return}
-  const cx=((G==="all"?"":G+"-р анги ")+(S[SJ]||"")).trim(),
-  res=await sm(`Чи Монголын сурагчдад зориулсан туслах багш. Монголоор, энгийн хэлээр, товч хариул. Бодлогыг алхам алхмаар тайлбарла, ашигласан томьёогоо нэрлэ. Математик тэмдэглэгээг энгийн текстээр (жишээ нь x^2, √) бич. ${cx?"Сурагч одоо "+cx+"-ийг үзэж байна. ":""}Сурагчийн асуулт: ${t||"Зураг дээрх асуултад хариул."}`,{images:img?[img]:undefined,cache:false,onText:({text})=>{o.textContent=text}});
+  const range=GRADE_GROUPS[GG],gradeContext=G==="all"?(GG==="all"?"1–12-р анги":`${range.name} (${range.first}–${range.last}-р анги)`):`${G}-р анги`,
+  cx=[gradeContext,S[SJ]].filter(Boolean).join(", "),
+  res=await sm(`Чи Монголын сурагчдад зориулсан туслах багш. Монголоор, энгийн хэлээр, товч хариул. Бодлогыг алхам алхмаар тайлбарла, ашигласан томьёогоо нэрлэ. Математик тэмдэглэгээг энгийн текстээр (жишээ нь x^2, √) бич. ${cx?"Сурагчийн сонгосон хүрээ: "+cx+". ":""}Сурагчийн асуулт: ${t||"Зураг дээрх асуултад хариул."}`,{images:img?[img]:undefined,cache:false,onText:({text})=>{o.textContent=text}});
   o.textContent=res.text;
  }catch(e){o.textContent=e&&e.code==="rate_limited"?"Хэт олон хүсэлт илгээсэн байна. Түр хүлээгээд дахин оролдоно уу.":e&&e.code==="not_granted"?"Зөвшөөрөл өгөөгүй тул AI ажиллахгүй.":"Алдаа гарлаа. Дахин оролдоно уу."}
  finally{E("ago").disabled=false}

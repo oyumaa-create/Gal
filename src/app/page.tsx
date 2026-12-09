@@ -80,7 +80,7 @@ export default function Dashboard() {
   ];
 
   return (
-    <div className="grid gap-10 pb-10">
+    <div className="dashboard grid gap-10 pb-10">
       <motion.section
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
@@ -93,7 +93,7 @@ export default function Dashboard() {
               <Sparkles size={16} aria-hidden />
               {t("home.eyebrow")}
             </span>
-            <h1 className="mt-5 max-w-2xl text-4xl font-extrabold leading-tight tracking-tight text-ink md:text-6xl">
+            <h1 className="font-comic mt-5 max-w-2xl text-4xl font-extrabold leading-tight tracking-tight text-ink md:text-6xl">
               {t("home.welcome")}
             </h1>
             <p className="mt-4 max-w-xl text-lg leading-relaxed text-mist md:text-xl">
